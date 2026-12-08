@@ -159,7 +159,7 @@ Project Scope: ${details}`;
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               {error && (
-                <div className="p-3 bg-amber-50 border border-[#B45309] text-xs text-[#92400E]">
+                <div className="p-3 bg-red-50 border border-red-300 text-xs font-semibold text-red-800">
                   {error}
                 </div>
               )}

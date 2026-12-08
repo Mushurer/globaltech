@@ -63,7 +63,8 @@ export function ProductModal({ product, onClose, onRequestQuote }: ProductModalP
                 <img
                   src={product.image}
                   alt={product.name}
-                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-56 md:h-full object-cover"
                 />
               ) : (
@@ -153,7 +154,7 @@ export function ProductModal({ product, onClose, onRequestQuote }: ProductModalP
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {product.operatingModes.map((m) => (
                   <div key={m.mode} className="p-3.5 bg-[#F8FAFC] border border-slate-200">
-                    <div className="font-mono text-xs font-semibold text-[#B45309] mb-1">
+                    <div className="font-mono text-xs font-bold text-slate-600 mb-1">
                       {m.mode}
                     </div>
                     <p className="text-xs text-slate-700 leading-relaxed">{m.behavior}</p>

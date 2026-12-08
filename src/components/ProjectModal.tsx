@@ -61,7 +61,8 @@ export function ProjectModal({ project, onClose, onRequestQuote }: ProjectModalP
               <img
                 src={project.image}
                 alt={project.title}
-                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-64 object-cover"
               />
             </div>
@@ -86,7 +87,7 @@ export function ProjectModal({ project, onClose, onRequestQuote }: ProjectModalP
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
               <div>
-                <h3 className="text-sm font-semibold text-[#B45309] mb-1">Engineering Challenge</h3>
+                <h3 className="text-sm font-bold text-slate-600 mb-1">Engineering Challenge</h3>
                 <p className="text-sm text-slate-700 leading-relaxed">{project.challenge}</p>
               </div>
               <div>

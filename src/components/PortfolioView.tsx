@@ -7,6 +7,7 @@ import {
   type PortfolioProject,
 } from '../data/portfolio';
 import { ProductSchematic } from './ProductSchematic';
+import { MotionReveal } from './MotionReveal';
 
 interface PortfolioViewProps {
   onSelectProject: (project: PortfolioProject) => void;
@@ -25,53 +26,57 @@ export function PortfolioView({ onSelectProject, onOpenQuote }: PortfolioViewPro
     <div className="bg-white min-h-[75vh] py-12 sm:py-16">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 pb-8">
-          <div className="space-y-2 max-w-2xl">
-            <h1 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-slate-900">
-              Engineering Portfolio &amp; Deployments
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Commissioned solar traffic corridors, municipal street lighting, high-mast industrial towers, and megawatt-scale photovoltaic feasibility studies across Zimbabwe.
-            </p>
-          </div>
+        <MotionReveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 pb-8">
+            <div className="space-y-2 max-w-2xl">
+              <h1 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-slate-900">
+                Engineering Portfolio &amp; Deployments
+              </h1>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Commissioned solar traffic corridors, municipal street lighting, high-mast industrial towers, and megawatt-scale photovoltaic feasibility studies across Zimbabwe.
+              </p>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => onOpenQuote('New Project Consultation')}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span>Start a Project Inquiry</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => onOpenQuote('New Project Consultation')}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Start a Project Inquiry</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </MotionReveal>
 
         {/* Summary Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#F8FAFC] border border-slate-200 p-6">
-          <div>
-            <div className="text-2xl sm:text-3xl font-display font-extrabold text-[#15803D] tabular-nums">
-              40+
+        <MotionReveal delay={0.05}>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-[#F8FAFC] border border-slate-200 p-6">
+            <div>
+              <div className="text-2xl sm:text-3xl font-display font-extrabold text-[#15803D] tabular-nums">
+                40+
+              </div>
+              <div className="text-xs text-slate-600 mt-0.5">Smart Signal Junctions</div>
             </div>
-            <div className="text-xs text-slate-600 mt-0.5">Smart Signal Junctions</div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-display font-extrabold text-[#15803D] tabular-nums">
-              1.2 MW
+            <div>
+              <div className="text-2xl sm:text-3xl font-display font-extrabold text-[#15803D] tabular-nums">
+                1.2 MW
+              </div>
+              <div className="text-xs text-slate-600 mt-0.5">Installed Commercial PV</div>
             </div>
-            <div className="text-xs text-slate-600 mt-0.5">Installed Commercial PV</div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-display font-extrabold text-[#B45309] tabular-nums">
-              17.5 MW
+            <div>
+              <div className="text-2xl sm:text-3xl font-display font-extrabold text-slate-600 tabular-nums">
+                17.5 MW
+              </div>
+              <div className="text-xs text-slate-600 mt-0.5">Utility Feasibility Studies</div>
             </div>
-            <div className="text-xs text-slate-600 mt-0.5">Utility Feasibility Studies</div>
-          </div>
-          <div>
-            <div className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 tabular-nums">
-              80,000 lm
+            <div>
+              <div className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 tabular-nums">
+                80,000 lm
+              </div>
+              <div className="text-xs text-slate-600 mt-0.5">Tower Mast Output Class</div>
             </div>
-            <div className="text-xs text-slate-600 mt-0.5">Tower Mast Output Class</div>
           </div>
-        </div>
+        </MotionReveal>
 
         {/* Filter Bar */}
         <div
@@ -99,76 +104,76 @@ export function PortfolioView({ onSelectProject, onOpenQuote }: PortfolioViewPro
 
         {/* Portfolio Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project) => (
-            <article
-              key={project.id}
-              className="bg-white border border-slate-200 hover:border-[#15803D] transition-colors flex flex-col justify-between"
-            >
-              <div>
-                <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100 border-b border-slate-200">
-                  {project.image ? (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <ProductSchematic
-                      type={
-                        project.category === 'solar-robots'
-                          ? 'controller-cabinet'
-                          : project.category === 'solar-towers'
-                          ? 'floodlight-tower'
-                          : 'street-aio'
-                      }
-                      className="w-full h-full border-b-0"
-                    />
-                  )}
-                </div>
-
-                <div className="p-6 space-y-3">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                    <span>{project.location}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-[#15803D] font-semibold">{project.categoryLabel}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{project.status}</span>
+          {projects.map((project, index) => (
+            <MotionReveal key={project.id} delay={Math.min(index * 0.06, 0.24)} className="flex">
+              <article className="bg-white border border-slate-200 hover:border-[#15803D] transition-colors flex flex-col justify-between w-full">
+                <div>
+                  <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100 border-b border-slate-200">
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <ProductSchematic
+                        type={
+                          project.category === 'solar-robots'
+                            ? 'controller-cabinet'
+                            : project.category === 'solar-towers'
+                            ? 'floodlight-tower'
+                            : 'street-aio'
+                        }
+                        className="w-full h-full border-b-0"
+                      />
+                    )}
                   </div>
 
-                  <h2 className="text-2xl font-display font-bold tracking-tight text-slate-900">
-                    {project.title}
-                  </h2>
+                  <div className="p-6 space-y-3">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                      <span>{project.location}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="text-[#15803D] font-semibold">{project.categoryLabel}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{project.status}</span>
+                    </div>
 
-                  <p className="text-sm text-slate-700 leading-relaxed">
-                    {project.summary}
-                  </p>
+                    <h2 className="text-2xl font-display font-bold tracking-tight text-slate-900">
+                      {project.title}
+                    </h2>
 
-                  <div className="grid grid-cols-3 gap-3 pt-3 border-t border-slate-100">
-                    {project.metrics.map((metric) => (
-                      <div key={metric.label}>
-                        <div className="text-lg font-display font-bold text-[#B45309] tabular-nums">
-                          {metric.value}
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      {project.summary}
+                    </p>
+
+                    <div className="grid grid-cols-3 gap-3 pt-3 border-t border-slate-100">
+                      {project.metrics.map((metric) => (
+                        <div key={metric.label}>
+                          <div className="text-lg font-display font-bold text-slate-600 tabular-nums">
+                            {metric.value}
+                          </div>
+                          <div className="text-[11px] text-slate-500">{metric.label}</div>
                         </div>
-                        <div className="text-[11px] text-slate-500">{metric.label}</div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="px-6 pb-6 pt-2 flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(project)}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#15803D] hover:text-[#166534] transition-colors cursor-pointer"
-                >
-                  <span>Read Case Study</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono text-slate-500">{project.capacityOrScale}</span>
-              </div>
-            </article>
+                <div className="px-6 pb-6 pt-2 flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject(project)}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#15803D] hover:text-[#166534] transition-colors cursor-pointer"
+                  >
+                    <span>Read Case Study</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <span className="text-xs font-mono text-slate-500">{project.capacityOrScale}</span>
+                </div>
+              </article>
+            </MotionReveal>
           ))}
         </div>
       </div>
