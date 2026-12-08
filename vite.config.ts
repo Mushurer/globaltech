@@ -41,7 +41,7 @@ export default defineConfig(() => {
             if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) {
               return 'motion';
             }
-            if (id.includes('node_modules/@vis.gl/react-google-maps')) {
+            if (id.includes('node_modules/leaflet')) {
               return 'maps';
             }
             if (id.includes('node_modules/lucide-react')) {

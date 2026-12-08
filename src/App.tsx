@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { APIProvider } from '@vis.gl/react-google-maps';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Navbar, type PageView } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -10,11 +9,10 @@ import { ContactView } from './components/ContactView';
 import { ProductModal } from './components/ProductModal';
 import { ProjectModal } from './components/ProjectModal';
 import { QuoteModal } from './components/QuoteModal';
+import { WhatsAppButton } from './components/WhatsAppButton';
 import { ScrollProgressBar } from './components/MotionReveal';
 import type { CatalogueCategory, CatalogueProduct } from './data/catalogue';
 import type { PortfolioProject } from './data/portfolio';
-
-const MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
 
 const VIEW_SEO: Record<PageView, { title: string; description: string }> = {
   home: {
@@ -54,7 +52,6 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteSubject, setQuoteSubject] = useState('');
-  const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -85,14 +82,6 @@ export default function App() {
     }
   }, [activeView]);
 
-  useEffect(() => {
-    const onQuotaExceeded = () => {
-      setMapsQuotaExceeded(true);
-    };
-    window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
-    return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
-  }, []);
-
   const handleNavigate = (view: PageView, sectionId?: string) => {
     setActiveView(view);
     if (window.location.hash !== `#${view}`) {
@@ -120,27 +109,10 @@ export default function App() {
     setQuoteOpen(true);
   };
 
-  const appShell = (
+  return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-white text-slate-900">
         <ScrollProgressBar />
-
-        {mapsQuotaExceeded && (
-          <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
-            <span>
-              Google Maps Platform quota reached. If you are the app owner, visit{' '}
-              <a
-                href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline font-semibold text-amber-950 hover:text-amber-800"
-              >
-                maps developer site
-              </a>{' '}
-              for instructions to update your account.
-            </span>
-          </div>
-        )}
 
         <Navbar
           activeView={activeView}
@@ -161,6 +133,7 @@ export default function App() {
                 <HomeView
                   onNavigate={handleNavigate}
                   onSelectCatalogueCategory={handleSelectCatalogueCategory}
+                  onSelectProduct={setSelectedProduct}
                   onSelectProject={setSelectedProject}
                   onOpenQuote={handleOpenQuote}
                 />
@@ -195,6 +168,8 @@ export default function App() {
           onOpenQuote={handleOpenQuote}
         />
 
+        <WhatsAppButton />
+
         <ProductModal
           product={selectedProduct}
           onClose={() => setSelectedProduct(null)}
@@ -214,19 +189,5 @@ export default function App() {
         />
       </div>
     </MotionConfig>
-  );
-
-  if (!MAPS_API_KEY) {
-    return appShell;
-  }
-
-  return (
-    <APIProvider
-      apiKey={MAPS_API_KEY}
-      language="en"
-      region="ZW"
-    >
-      {appShell}
-    </APIProvider>
   );
 }

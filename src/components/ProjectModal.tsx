@@ -37,7 +37,7 @@ export function ProjectModal({ project, onClose, onRequestQuote }: ProjectModalP
             <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
               <span>{project.location}</span>
               <span aria-hidden="true">·</span>
-              <span className="text-[#15803D] font-semibold">{project.categoryLabel}</span>
+              <span className="text-[#0A5C43] font-semibold">{project.categoryLabel}</span>
               <span aria-hidden="true">·</span>
               <span>{project.status}</span>
             </div>
@@ -72,7 +72,7 @@ export function ProjectModal({ project, onClose, onRequestQuote }: ProjectModalP
           <div className="grid grid-cols-3 gap-4 border border-slate-200 bg-[#F8FAFC] p-4">
             {project.metrics.map((metric) => (
               <div key={metric.label}>
-                <div className="text-xl sm:text-2xl font-display font-bold text-[#15803D] tabular-nums">
+                <div className="text-xl sm:text-2xl font-display font-bold text-[#0A5C43] tabular-nums">
                   {metric.value}
                 </div>
                 <div className="text-xs text-slate-600 mt-0.5">{metric.label}</div>
@@ -91,7 +91,7 @@ export function ProjectModal({ project, onClose, onRequestQuote }: ProjectModalP
                 <p className="text-sm text-slate-700 leading-relaxed">{project.challenge}</p>
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-[#15803D] mb-1">Delivered Outcome</h3>
+                <h3 className="text-sm font-semibold text-[#0A5C43] mb-1">Delivered Outcome</h3>
                 <p className="text-sm text-slate-700 leading-relaxed">{project.outcome}</p>
               </div>
             </div>
@@ -107,7 +107,7 @@ export function ProjectModal({ project, onClose, onRequestQuote }: ProjectModalP
                 onClose();
                 onRequestQuote(`Similar deployment to ${project.title}`);
               }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-sm transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-sm transition-colors cursor-pointer"
             >
               <span>Discuss a Similar Project</span>
               <ArrowRight className="w-4 h-4" />

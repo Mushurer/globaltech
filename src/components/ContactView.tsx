@@ -24,7 +24,7 @@ export function ContactView({ onOpenQuote }: ContactViewProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <MotionReveal delay={0.04} className="flex">
             <div className="p-6 bg-[#F8FAFC] border border-slate-200 space-y-3 w-full">
-              <MapPin className="w-6 h-6 text-[#15803D]" />
+              <MapPin className="w-6 h-6 text-[#0A5C43]" />
               <h2 className="text-xl font-display font-bold text-slate-900">
                 Workington &amp; Bluffhill
               </h2>
@@ -40,18 +40,18 @@ export function ContactView({ onOpenQuote }: ContactViewProps) {
 
           <MotionReveal delay={0.1} className="flex">
             <div className="p-6 bg-[#F8FAFC] border border-slate-200 space-y-3 w-full">
-              <Phone className="w-6 h-6 text-[#15803D]" />
+              <Phone className="w-6 h-6 text-[#0A5C43]" />
               <h2 className="text-xl font-display font-bold text-slate-900">
                 Direct Phone Lines
               </h2>
               <div className="space-y-1.5 text-sm text-slate-700 tabular-nums">
                 <p>
-                  <a href="tel:+263712421953" className="hover:text-[#15803D] transition-colors">
+                  <a href="tel:+263712421953" className="hover:text-[#0A5C43] transition-colors">
                     +263 712 421 953
                   </a>
                 </p>
                 <p>
-                  <a href="tel:+263710421953" className="hover:text-[#15803D] transition-colors">
+                  <a href="tel:+263710421953" className="hover:text-[#0A5C43] transition-colors">
                     +263 71 042 1953
                   </a>
                 </p>
@@ -62,7 +62,7 @@ export function ContactView({ onOpenQuote }: ContactViewProps) {
 
           <MotionReveal delay={0.16} className="flex">
             <div className="p-6 bg-[#F8FAFC] border border-slate-200 space-y-3 w-full">
-              <Mail className="w-6 h-6 text-[#15803D]" />
+              <Mail className="w-6 h-6 text-[#0A5C43]" />
               <h2 className="text-xl font-display font-bold text-slate-900">
                 Sales &amp; Technical Desk
               </h2>
@@ -70,7 +70,7 @@ export function ContactView({ onOpenQuote }: ContactViewProps) {
                 <p>
                   <a
                     href="mailto:sales@globalsuntech-zw.com"
-                    className="hover:text-[#15803D] transition-colors"
+                    className="hover:text-[#0A5C43] transition-colors"
                   >
                     sales@globalsuntech-zw.com
                   </a>
@@ -78,7 +78,7 @@ export function ContactView({ onOpenQuote }: ContactViewProps) {
                 <p>
                   <a
                     href="mailto:technical@globalsuntech-zw.com"
-                    className="hover:text-[#15803D] transition-colors"
+                    className="hover:text-[#0A5C43] transition-colors"
                   >
                     technical@globalsuntech-zw.com
                   </a>
@@ -88,7 +88,7 @@ export function ContactView({ onOpenQuote }: ContactViewProps) {
                 <button
                   type="button"
                   onClick={() => onOpenQuote('General Technical Inquiry')}
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#15803D] hover:text-[#166534] cursor-pointer"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#0A5C43] hover:text-[#084A36] cursor-pointer"
                 >
                   <span>Open Interactive Quote Form</span>
                   <ArrowRight className="w-3.5 h-3.5" />

@@ -39,7 +39,7 @@ export function ProductModal({ product, onClose, onRequestQuote }: ProductModalP
             <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
               <span>{product.categoryLabel}</span>
               <span aria-hidden="true">·</span>
-              <span className="font-mono font-medium text-[#15803D]">{product.seriesCode}</span>
+              <span className="font-mono font-medium text-[#0A5C43]">{product.seriesCode}</span>
             </div>
             <h2 id="product-modal-title" className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-slate-900">
               {product.name}
@@ -58,30 +58,32 @@ export function ProductModal({ product, onClose, onRequestQuote }: ProductModalP
         {/* Content */}
         <div className="p-6 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-            <div className="md:col-span-5 border border-slate-200 bg-[#F8FAFC] overflow-hidden">
+            <div className="md:col-span-5 border border-slate-200 bg-white overflow-hidden flex items-center justify-center min-h-[240px]">
               {product.image ? (
                 <img
                   src={product.image}
                   alt={product.name}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-56 md:h-full object-cover"
+                  className={`w-full h-60 md:h-full max-h-[300px] ${
+                    product.id === 'solar-tower-mobile-mast' ? 'object-cover' : 'object-contain p-3'
+                  }`}
                 />
               ) : (
-                <ProductSchematic type={product.schematicType} className="h-56 md:h-full border-b-0" />
+                <ProductSchematic type={product.schematicType} className="h-56 md:h-full w-full border-b-0" />
               )}
             </div>
 
             <div className="md:col-span-7 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
-                <p className="text-sm font-semibold text-[#15803D]">{product.tagline}</p>
+                <p className="text-sm font-semibold text-[#0A5C43]">{product.tagline}</p>
                 <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{product.summary}</p>
               </div>
 
               <ul className="space-y-2 pt-2 border-t border-slate-200">
                 {product.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <Check className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#0A5C43] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -118,7 +120,7 @@ export function ProductModal({ product, onClose, onRequestQuote }: ProductModalP
               <div className="overflow-x-auto border border-slate-200">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="bg-[#0F294A] text-white text-xs uppercase tracking-wider">
+                    <tr className="bg-[#0A5C43] text-white text-xs uppercase tracking-wider">
                       {product.modelHeaders.map((header) => (
                         <th key={header} className="px-4 py-3 font-semibold whitespace-nowrap">
                           {header}
@@ -129,7 +131,7 @@ export function ProductModal({ product, onClose, onRequestQuote }: ProductModalP
                   <tbody className="divide-y divide-slate-200 bg-white">
                     {product.modelRows.map((row) => (
                       <tr key={row.model} className="hover:bg-slate-50">
-                        <td className="px-4 py-3 font-mono font-semibold text-[#15803D] whitespace-nowrap tabular-nums">
+                        <td className="px-4 py-3 font-mono font-semibold text-[#0A5C43] whitespace-nowrap tabular-nums">
                           {row.model}
                         </td>
                         {row.specs.map((cell, idx) => (
@@ -175,7 +177,7 @@ export function ProductModal({ product, onClose, onRequestQuote }: ProductModalP
                 onClose();
                 onRequestQuote(`${product.name} (${product.seriesCode})`);
               }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Request Product Quote</span>
               <ArrowRight className="w-4 h-4" />

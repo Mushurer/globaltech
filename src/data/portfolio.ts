@@ -73,7 +73,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { label: 'Feasibility Masterplan', value: '10 MW' },
       { label: 'Diesel Offset', value: '65%+' },
     ],
-    image: MEDIA.ctaEngineeringTeam,
+    image: '/assets/aistudio/SOLAR_ad6e2803.jpg',
     featured: true,
   },
   {
@@ -117,7 +117,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { label: 'Rainy-Day Backup', value: '5–7 Days' },
       { label: 'Cell Efficiency', value: '24%' },
     ],
-    image: MEDIA.productStreetSolar,
+    image: '/assets/aistudio/Dengmall_6000w_Led_Solar_Street_Light_Outdoor_Dusk_To_Dawn_Commercial_Security_fb1b478b.jpg',
     featured: true,
   },
   {

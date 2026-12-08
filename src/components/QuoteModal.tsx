@@ -121,15 +121,15 @@ Project Scope: ${details}`;
         <div className="p-6">
           {submitted ? (
             <div className="space-y-5">
-              <div className="flex items-start gap-3 p-4 bg-emerald-50 border border-[#15803D]/30">
-                <CheckCircle2 className="w-5 h-5 text-[#15803D] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-4 bg-[#0A5C43]/8 border border-[#0A5C43]/30">
+                <CheckCircle2 className="w-5 h-5 text-[#0A5C43] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-base font-semibold text-slate-900">
                     Quote Specification Prepared
                   </h3>
                   <p className="text-sm text-slate-700 mt-1">
                     Send this specification directly via your mail client to{' '}
-                    <span className="font-mono font-medium text-[#15803D]">sales@globalsuntech-zw.com</span> or copy it for tender submission.
+                    <span className="font-mono font-medium text-[#0A5C43]">sales@globalsuntech-zw.com</span> or copy it for tender submission.
                   </p>
                 </div>
               </div>
@@ -141,7 +141,7 @@ Project Scope: ${details}`;
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href={mailtoHref}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-sm transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-sm transition-colors"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Send via Email Client</span>
@@ -176,7 +176,7 @@ Project Scope: ${details}`;
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Tendai Moyo"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#15803D] focus:outline-none text-slate-900 rounded-sm"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
                   />
                 </div>
                 <div>
@@ -189,7 +189,7 @@ Project Scope: ${details}`;
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
                     placeholder="City Council / Industrial Group"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#15803D] focus:outline-none text-slate-900 rounded-sm"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
                   />
                 </div>
               </div>
@@ -206,7 +206,7 @@ Project Scope: ${details}`;
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="procurement@company.co.zw"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#15803D] focus:outline-none text-slate-900 rounded-sm"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
                   />
                 </div>
                 <div>
@@ -220,7 +220,7 @@ Project Scope: ${details}`;
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+263 712 ..."
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#15803D] focus:outline-none text-slate-900 rounded-sm"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
                   />
                 </div>
               </div>
@@ -233,7 +233,7 @@ Project Scope: ${details}`;
                   id="quote-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#15803D] focus:outline-none text-slate-900 rounded-sm"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
                 >
                   <option value="Street Solar Lights">Street Solar Lights (AIO / SP / SY / SH)</option>
                   <option value="Solar Robots & Traffic Signals">Solar Robots &amp; Traffic Signal Controllers</option>
@@ -252,13 +252,13 @@ Project Scope: ${details}`;
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   placeholder="e.g. 40 units AIO-120 solar streetlights for 8m poles, or 2 adaptive ITC-3 solar traffic junctions..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#15803D] focus:outline-none text-slate-900 rounded-sm"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 px-5 text-sm font-semibold text-white bg-[#15803D] hover:bg-[#166534] rounded-sm transition-colors cursor-pointer"
+                className="w-full py-3 px-5 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-sm transition-colors cursor-pointer"
               >
                 Prepare Quote Specification
               </button>
