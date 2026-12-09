@@ -1,14 +1,19 @@
 import brandLogoHeader from '../assets/images/brand_logo_header.png';
-import heroSolarInfrastructure from '../assets/images/hero_pexels_solar.webp';
+import heroSolarInfrastructure from '../assets/images/solar_traffic_hero_clean_1796841082354.webp';
+import portfolioPdf from '../assets/Global-Suntech-Engineering-Portfolio-2026.pdf';
 import productStreetSolar from '../assets/images/product_street_solar_light.webp';
-import productSolarRobot from '../assets/images/harare_solar_traffic_clean.jpg';
-import productSolarTower from '../assets/images/freight_yard_solar_towers.jpg';
+import productSolarRobot from '../assets/images/harare_solar_traffic_clean.webp';
+import productSolarTower from '../assets/images/freight_yard_solar_towers.webp';
 import portfolioHarareCorridor from '../assets/images/portfolio_harare_corridor.webp';
-import whoWeAreSolar from '../assets/images/who_we_are_solar.jpg';
+import whoWeAreSolar from '../assets/images/who_we_are_solar.webp';
+import portfolioVillaMicrogrid from '../assets/images/villa_offgrid_microgrid_1796835652697.webp';
+import portfolioAlliedTimbers from '../assets/images/allied_timbers_solar_1796835653542.webp';
+import portfolioDiscoveryCoin from '../assets/images/discovery_coin_utility_1796835653466.webp';
+import portfolioEpesStudy from '../assets/images/epes_commercial_solar_1796835653887.webp';
 
 import pdfSeriesSplit from '../assets/images/products/pdf_split_series.webp';
 import pdfAioStreet from '../assets/images/products/pdf_aio_street.webp';
-import pdfSolarTower from '../assets/images/products/pdf_solar_tower.jpg';
+import pdfSolarTower from '../assets/images/products/pdf_solar_tower.webp';
 import pdfF3Floodlight from '../assets/images/products/pdf_f3_floodlight.webp';
 import pdfItc3Controller from '../assets/images/products/pdf_itc3_controller.webp';
 import pdfE100Controller from '../assets/images/products/pdf_e100_controller.webp';
@@ -36,10 +41,15 @@ import supplierPhilips from '../assets/images/suppliers/Philips_logo_new.svg';
 export const MEDIA = {
   brandLogo: brandLogoHeader,
   heroSolarInfrastructure,
+  portfolioPdf,
   productStreetSolar,
   productSolarRobot,
   productSolarTower,
   portfolioHarareCorridor,
+  portfolioVillaMicrogrid,
+  portfolioAlliedTimbers,
+  portfolioDiscoveryCoin,
+  portfolioEpesStudy,
   ctaEngineeringTeam: whoWeAreSolar,
   pdfSeriesSplit,
   pdfAioStreet,

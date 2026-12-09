@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight, FileDown, MapPin } from 'lucide-react';
 import {
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_PROJECTS,
@@ -9,6 +9,8 @@ import {
 } from '../data/portfolio';
 import { ProductSchematic } from './ProductSchematic';
 import { MotionReveal } from './MotionReveal';
+import { MEDIA } from '../data/media';
+import { downloadVerifiedPdf } from '../utils/downloadPdf';
 
 interface PortfolioViewProps {
   onSelectProject: (project: PortfolioProject) => void;
@@ -37,20 +39,38 @@ export function PortfolioView({ onSelectProject, onOpenQuote }: PortfolioViewPro
                 Engineering Portfolio &amp; Deployments
               </h1>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Commissioned solar traffic corridors, municipal street lighting, high-mast industrial towers, and megawatt-scale photovoltaic feasibility studies across Zimbabwe.
+                Commissioned solar traffic corridors, municipal street lighting, high mast industrial towers, and megawatt-scale photovoltaic feasibility studies across Zimbabwe.
               </p>
             </div>
 
-            <motion.button
-              type="button"
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => onOpenQuote('New Project Consultation')}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0A5C43] hover:bg-[#084A36] px-5 py-3 text-xs sm:text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
-            >
-              <span>Start a Project Inquiry</span>
-              <ArrowRight className="w-4 h-4" />
-            </motion.button>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href={MEDIA.portfolioPdf}
+                download="Global-Suntech-Engineering-Portfolio.pdf"
+                onClick={(e) => {
+                  e.preventDefault();
+                  void downloadVerifiedPdf(
+                    MEDIA.portfolioPdf,
+                    '/assets/aistudio/Global_Suntech_Engineering_Portfolio_2026.pdf',
+                    'Global-Suntech-Engineering-Portfolio.pdf'
+                  );
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-[#F4F7F6] hover:bg-slate-100 px-4 py-3 text-xs sm:text-sm font-semibold text-[#0A5C43] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <FileDown className="w-4 h-4 text-[#0A5C43]" />
+                <span>Download PDF Portfolio</span>
+              </a>
+              <motion.button
+                type="button"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => onOpenQuote('New Project Consultation')}
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0A5C43] hover:bg-[#084A36] px-5 py-3 text-xs sm:text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+              >
+                <span>Start a Project Inquiry</span>
+                <ArrowRight className="w-4 h-4" />
+              </motion.button>
+            </div>
           </div>
         </MotionReveal>
 
@@ -143,7 +163,7 @@ export function PortfolioView({ onSelectProject, onOpenQuote }: PortfolioViewPro
                     <img
                       src={project.image}
                       alt={project.title}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"

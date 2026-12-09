@@ -19,7 +19,7 @@ export function ContactView({ onOpenQuote }: ContactViewProps) {
               Harare Engineering &amp; Sales Offices
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Reach our technical team for street solar lighting layouts, solar traffic robot tenders, high-mast solar tower sizing, and commercial PV installations across Zimbabwe.
+              Reach our technical team for street solar lighting layouts, solar traffic robot tenders, high mast solar tower sizing, and commercial PV installations across Zimbabwe.
             </p>
           </div>
         </MotionReveal>

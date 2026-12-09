@@ -39,7 +39,7 @@ export function Footer({
               />
             </a>
             <p className="text-sm leading-relaxed text-slate-300/90 max-w-xs">
-              ITS and solar power engineering across Zimbabwe and Southern Africa. Adaptive solar traffic robots, roadway lighting, and high-mast industrial systems.
+              ITS and solar power engineering across Zimbabwe and Southern Africa. Adaptive solar traffic robots, roadway lighting, and high mast industrial systems.
             </p>
             <p className="text-xs font-medium text-[#939598]">
               Smart Signals · Engineered to Last.
@@ -95,6 +95,15 @@ export function Footer({
                   className="hover:text-white transition-colors cursor-pointer"
                 >
                   Contact &amp; Offices
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('privacy')}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Privacy Policy
                 </button>
               </li>
             </ul>
@@ -183,10 +192,30 @@ export function Footer({
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center sm:text-left">
           <p>© {new Date().getFullYear()} Global Suntech (globalzw-itech.com). All rights reserved.</p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1">
             <span>EN 12368 &amp; IEC Compliant Systems</span>
             <span aria-hidden="true">·</span>
             <span>Harare, Zimbabwe</span>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('privacy')}
+              className="text-slate-300 hover:text-white underline underline-offset-2 transition-colors cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <span aria-hidden="true">·</span>
+            <span>
+              Designed by{' '}
+              <a
+                href="https://cerebroanalytics.co.zw/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-200 hover:text-white underline underline-offset-2 transition-colors"
+              >
+                Cerebro Analytics
+              </a>
+            </span>
           </div>
         </div>
       </div>

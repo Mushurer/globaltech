@@ -1,6 +1,6 @@
 # Global Suntech (Zimbabwe)
 
-> Global Suntech is a Zimbabwean solar and intelligent traffic infrastructure engineering company headquartered in Harare, supplying street solar lights, solar-powered adaptive traffic robots, high-mast solar tower floodlights, and turnkey commercial/utility solar PV systems across Zimbabwe and Southern Africa.
+> Global Suntech is a Zimbabwean solar and intelligent traffic infrastructure engineering company headquartered in Harare, supplying street solar lights, solar-powered adaptive traffic robots, high mast solar tower floodlights, and turnkey commercial/utility solar PV systems across Zimbabwe and Southern Africa.
 
 - Website: https://globalzw-itech.com/
 - Offices: 63 Douglas Road, Workington, Harare, Zimbabwe & Faber Road, Bluffhill, Harare, Zimbabwe
@@ -20,8 +20,8 @@
 - **Futura / Ciway & CL LED Signal Heads (CY-200-F, CY-300-F, CY 322K-HF)**: EN 12368 certified Class 5 anti-phantom optics (>400 cd at 300 mm, 80,000+ hrs LED life, 12 W bright / 4 W dimmed).
 - **300 mm RYG Countdown Timers, Pedestrian Push Buttons & Hot-Dip Galvanized Poles**: 6.4 m octagonal cantilever masts and 3.3–4.0 m mild steel traffic poles.
 
-### 3. Solar Tower & High-Mast Floodlights
-- **Autonomous Solar Tower Light Systems (GST-TOWER-480)**: Silent, zero-diesel telescopic high-mast lighting towers (6–9 m) delivering 55,000–80,000 lm at IP66 with 20 kV surge protection.
+### 3. Solar Tower & High Mast Floodlights
+- **Autonomous Solar Tower Light Systems (GST-TOWER-480)**: Silent, zero-diesel telescopic high mast lighting towers (6–9 m) delivering 55,000–80,000 lm at IP66 with 20 kV surge protection.
 - **F3 High-Output LED Floodlights (ST-F3-400W / ST-F3-480W)**: Die-cast ADC12 aluminum luminaires up to 80,000 lm (160 lm/W) with 7°–120° and T2M/T3M/T4M optics.
 
 ## Verified Zimbabwe Installations & Track Record

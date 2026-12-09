@@ -54,15 +54,14 @@ export function CatalogueView({
                 Lighting &amp; Traffic Product Catalogue
               </h1>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Full technical specifications for Global Suntech street solar lights, adaptive solar traffic controllers, EN 12368 signal heads, countdown timers, pedestrian crossings, poles, and high-mast solar tower floodlights.
+                Full technical specifications for Global Suntech street solar lights, adaptive solar traffic controllers, EN 12368 signal heads, countdown timers, pedestrian crossings, poles, and high mast solar tower floodlights.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
                 href="/assets/aistudio/Global_Suntech___Lighting_Product_Catalogue_62bcb768.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                download="Global-Suntech-Lighting-Product-Catalogue.pdf"
                 className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-[#F4F7F6] hover:bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#0A5C43] transition-colors whitespace-nowrap shrink-0"
               >
                 <FileDown className="w-4 h-4 text-[#0A5C43]" />
@@ -176,7 +175,7 @@ export function CatalogueView({
                     <img
                       src={product.image}
                       alt={product.name}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.05]"

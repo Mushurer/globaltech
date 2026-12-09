@@ -28,6 +28,7 @@ import type { PageView } from './Navbar';
 import { OfficeLocationMap } from './OfficeLocationMap';
 import { MotionReveal } from './MotionReveal';
 import { ProductSchematic } from './ProductSchematic';
+import { downloadVerifiedPdf } from '../utils/downloadPdf';
 
 interface HomeViewProps {
   onNavigate: (view: PageView, sectionId?: string) => void;
@@ -52,7 +53,7 @@ const HERO_PILLARS = [
   },
   {
     title: 'Solar Tower Lights',
-    subtitle: 'High-mast F3 floodlights up to 80,000 lm',
+    subtitle: 'High mast F3 floodlights up to 80,000 lm',
     icon: TowerControl,
     category: 'solar-towers' as CatalogueCategory,
   },
@@ -232,22 +233,32 @@ export function HomeView({
           style={{ y: bgY, scale: bgScale }}
           className="absolute inset-0 will-change-transform"
         >
-          <img
+          <motion.img
             src={MEDIA.heroSolarInfrastructure}
-            alt="Off-grid solar-powered street light pole against dusk sky with high-mast tower floodlights"
-            width={1600}
-            height={1000}
+            alt="Solar-powered cantilever traffic signal displaying green light beneath a mounted monocrystalline solar panel against clear blue sky"
+            width={1440}
+            height={810}
             loading="eager"
             fetchPriority="high"
             decoding="sync"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-[72%_25%] sm:object-[62%_22%]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#062E22]/55 via-[#0A5C43]/36 to-[#062E22]/60 lg:bg-gradient-to-r lg:from-[#062E22]/68 lg:via-[#0A5C43]/38 lg:to-[#0A5C43]/10"
+            initial={{ scale: 1.03, x: '0%' }}
+            animate={{
+              scale: [1.03, 1.09, 1.03],
+              x: ['0%', '-1.4%', '0%'],
+            }}
+            transition={{
+              duration: 18,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            className="h-full w-full object-cover object-[56%_40%] sm:object-center will-change-transform"
           />
         </motion.div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#062E22]/45 via-[#062E22]/30 to-[#062E22]/15"
+        />
 
         <div className="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div className="max-w-xl lg:max-w-[40rem]">
@@ -255,12 +266,12 @@ export function HomeView({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="text-xs sm:text-sm font-semibold tracking-wider text-slate-200 mb-2 drop-shadow-[0_1px_6px_rgba(6, 46, 34,0.65)]"
+              className="text-xs sm:text-sm font-semibold tracking-wider text-white mb-3"
             >
               Solar Infrastructure &amp; Intelligent Traffic Systems
             </motion.p>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[3rem] font-extrabold tracking-tight text-white leading-[1.08] text-balance drop-shadow-[0_2px_12px_rgba(6, 46, 34,0.6)]">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold tracking-tight text-white leading-[1.08] text-balance">
               <span className="block overflow-hidden">
                 <motion.span
                   initial={{ y: '100%' }}
@@ -287,23 +298,23 @@ export function HomeView({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 text-sm sm:text-base text-slate-100 leading-relaxed max-w-xl drop-shadow-[0_1px_8px_rgba(6, 46, 34,0.65)]"
+              className="mt-5 text-sm sm:text-base font-medium text-white leading-relaxed max-w-xl"
             >
-              Global Suntech engineers street solar lights, solar traffic robots, and high-mast solar tower lighting in Harare for continuous off-grid performance across Zimbabwe.
+              Global Suntech engineers street solar lights, solar traffic robots, and high mast solar tower lighting in Harare for continuous off-grid performance across Zimbabwe.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 flex flex-row items-center gap-2.5 sm:gap-3"
+              className="mt-7 flex flex-row items-center gap-2.5 sm:gap-3"
             >
               <motion.button
                 type="button"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onNavigate('catalogue')}
-                className="group flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-md bg-white px-3.5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-[#0A5C43] hover:bg-slate-100 transition-colors cursor-pointer shadow-lg shadow-[#062E22]/40 whitespace-nowrap"
+                className="group flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-md bg-white px-3.5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-[#0A5C43] hover:bg-slate-100 transition-colors cursor-pointer shadow-lg shadow-[#062E22]/30 whitespace-nowrap"
               >
                 <span>Explore Catalogue</span>
                 <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -313,14 +324,14 @@ export function HomeView({
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onNavigate('portfolio')}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center rounded-md border border-white/50 bg-[#062E22]/55 backdrop-blur-xs px-3.5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white hover:border-white hover:bg-[#0A5C43]/80 transition-colors cursor-pointer whitespace-nowrap"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center rounded-md border border-white/60 bg-[#0A5C43] px-3.5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white hover:border-white hover:bg-[#084A36] transition-colors cursor-pointer shadow-lg shadow-[#062E22]/30 whitespace-nowrap"
               >
                 View Portfolio
               </motion.button>
             </motion.div>
           </div>
 
-          {/* Clean bottom division quick links (no white divider line above) */}
+          {/* Clean bottom division quick links */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -338,14 +349,14 @@ export function HomeView({
                   onClick={() => onSelectCatalogueCategory(pillar.category)}
                   className="group flex items-center gap-3 text-left cursor-pointer"
                 >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#0A5C43]/85 border border-[#939598]/60 text-white backdrop-blur-xs group-hover:bg-[#084A36] transition-colors">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#0A5C43] border border-white/25 text-white group-hover:bg-[#084A36] transition-colors shadow-md">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white leading-tight drop-shadow-xs group-hover:underline underline-offset-2">
+                    <p className="text-sm font-semibold text-white leading-tight group-hover:underline underline-offset-2">
                       {pillar.title}
                     </p>
-                    <p className="text-xs text-slate-200 mt-0.5 leading-snug">
+                    <p className="text-xs font-medium text-white/95 mt-0.5 leading-snug">
                       {pillar.subtitle}
                     </p>
                   </div>
@@ -365,7 +376,7 @@ export function HomeView({
                 <img
                   src={MEDIA.ctaEngineeringTeam}
                   alt="High-efficiency monocrystalline solar photovoltaic panel array at dusk"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
@@ -388,7 +399,7 @@ export function HomeView({
                   Engineered for Uninterrupted Off-Grid Performance
                 </h2>
                 <p className="mt-4 text-base text-slate-700 leading-relaxed">
-                  Operating from Workington and Bluffhill in Harare, Global Suntech designs, supplies, and commissions heavy-duty solar streetlights, adaptive traffic signal robots, and high-mast tower arrays.
+                  Operating from Workington and Bluffhill in Harare, Global Suntech designs, supplies, and commissions heavy-duty solar streetlights, adaptive traffic signal robots, and high mast tower arrays.
                 </p>
                 <p className="mt-3 text-base text-slate-600 leading-relaxed">
                   In partnership with SWARCO Denmark, our installations combine Grade A LiFePO4 battery banks, EN 12368 optics, and precision structural engineering to eliminate blackout downtime.
@@ -456,7 +467,7 @@ export function HomeView({
               Solar Lighting &amp; Smart Traffic Solutions
             </h2>
             <p className="mt-3 text-base text-slate-600 leading-relaxed">
-              Explore technical datasheets across our integrated solar streetlights, adaptive traffic controllers, LED signal heads, and high-mast tower floodlights.
+              Explore technical datasheets across our integrated solar streetlights, adaptive traffic controllers, LED signal heads, and high mast tower floodlights.
             </p>
           </MotionReveal>
 
@@ -508,8 +519,7 @@ export function HomeView({
 
               <a
                 href="/assets/aistudio/Global_Suntech___Lighting_Product_Catalogue_62bcb768.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                download="Global-Suntech-Lighting-Product-Catalogue.pdf"
                 className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#0A5C43] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
               >
                 <FileDown className="w-3.5 h-3.5 text-[#0A5C43]" />
@@ -566,7 +576,7 @@ export function HomeView({
                       <img
                         src={product.image}
                         alt={product.name}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.05]"
@@ -686,19 +696,37 @@ export function HomeView({
                 Featured Deployments Across Zimbabwe
               </h2>
               <p className="mt-3 text-base text-slate-600 leading-relaxed">
-                Verified municipal solar traffic corridors, roadway lighting rollouts, industrial high-mast yards, and megawatt PV studies.
+                Verified municipal solar traffic corridors, roadway lighting rollouts, industrial high mast yards, and megawatt PV studies.
               </p>
             </MotionReveal>
 
             <MotionReveal delay={0.06}>
-              <button
-                type="button"
-                onClick={() => onNavigate('portfolio')}
-                className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0A5C43] hover:border-[#0A5C43] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>View Full Portfolio</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={MEDIA.portfolioPdf}
+                  download="Global-Suntech-Engineering-Portfolio.pdf"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    void downloadVerifiedPdf(
+                      MEDIA.portfolioPdf,
+                      '/assets/aistudio/Global_Suntech_Engineering_Portfolio_2026.pdf',
+                      'Global-Suntech-Engineering-Portfolio.pdf'
+                    );
+                  }}
+                  className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-[#F4F7F6] px-4 py-2.5 text-sm font-semibold text-[#0A5C43] hover:border-[#0A5C43] hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <FileDown className="w-4 h-4 text-[#0A5C43]" />
+                  <span>Download Portfolio PDF</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('portfolio')}
+                  className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0A5C43] hover:border-[#0A5C43] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>View Full Portfolio</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
             </MotionReveal>
           </div>
 
@@ -728,7 +756,7 @@ export function HomeView({
                       <img
                         src={project.image}
                         alt={project.title}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         referrerPolicy="no-referrer"
                         className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
@@ -809,27 +837,27 @@ export function HomeView({
           </MotionReveal>
         </div>
 
-        <div className="bg-[#062E22] border-y border-white/10 py-6 sm:py-8">
+        <div className="bg-white border-y border-slate-200/80 py-4 sm:py-5">
           <div className="marquee-wrapper supplier-marquee-mask relative w-full overflow-hidden">
             <div className="animate-marquee-ltr">
               {[0, 1].map((loopIndex) => (
                 <div
                   key={loopIndex}
-                  className="flex items-center gap-4 sm:gap-5 pr-4 sm:pr-5 shrink-0"
+                  className="flex items-center gap-6 sm:gap-10 pr-6 sm:pr-10 shrink-0"
                   aria-hidden={loopIndex === 1 ? true : undefined}
                 >
                   {SUPPLIER_LOGOS.map((brand) => (
                     <div
                       key={`${loopIndex}-${brand.name}`}
                       title={brand.name}
-                      className="flex h-[74px] w-[172px] sm:h-[82px] sm:w-[196px] shrink-0 items-center justify-center rounded-2xl bg-white px-5 py-3 shadow-sm"
+                      className="flex h-[46px] w-[124px] sm:h-[52px] sm:w-[144px] shrink-0 items-center justify-center bg-white px-2 py-1"
                     >
                       <img
                         src={brand.src}
                         alt={loopIndex === 0 ? brand.name : ''}
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
-                        className="max-h-[44px] sm:max-h-[48px] max-w-[140px] sm:max-w-[156px] w-auto h-auto object-contain"
+                        className="max-h-[30px] sm:max-h-[36px] max-w-[112px] sm:max-w-[132px] w-auto h-auto object-contain"
                       />
                     </div>
                   ))}
@@ -915,7 +943,7 @@ export function HomeView({
                   Power Your Corridors. Built to Last.
                 </h2>
                 <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                  Partner with our Harare engineering team in Workington and Bluffhill for street solar photometric sizing, smart robot intersection upgrades, or high-mast solar tower supply.
+                  Partner with our Harare engineering team in Workington and Bluffhill for street solar photometric sizing, smart robot intersection upgrades, or high mast solar tower supply.
                 </p>
                 <div className="pt-2">
                   <motion.button
@@ -937,7 +965,7 @@ export function HomeView({
                 <img
                   src="/assets/aistudio/download_e8cd9ed2.jpg"
                   alt="Solar-powered corridor surveillance camera and off-grid monitoring unit"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full max-h-[300px] sm:max-h-[340px] object-contain"

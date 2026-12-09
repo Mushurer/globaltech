@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { Home, Menu, X } from 'lucide-react';
 import { MEDIA } from '../data/media';
 
-export type PageView = 'home' | 'catalogue' | 'portfolio' | 'contact';
+export type PageView = 'home' | 'catalogue' | 'portfolio' | 'contact' | 'privacy';
 
 interface NavbarProps {
   activeView: PageView;
@@ -92,8 +92,20 @@ export function Navbar({ activeView, onNavigate, onOpenQuote }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Single Primary Action + Mobile Home & Menu Triggers */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => handleNav('home')}
+            className={`md:hidden inline-flex items-center justify-center rounded-md w-10 h-10 transition-colors cursor-pointer ${
+              activeView === 'home'
+                ? 'bg-[#0A5C43]/10 text-[#0A5C43]'
+                : 'text-[#55575A] hover:bg-slate-100 hover:text-[#0A5C43]'
+            }`}
+            aria-label="Go to Home page"
+          >
+            <Home className="w-5 h-5" aria-hidden="true" />
+          </button>
           <motion.button
             type="button"
             whileHover={{ y: -1 }}

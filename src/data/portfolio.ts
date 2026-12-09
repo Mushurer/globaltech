@@ -82,12 +82,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     location: 'Workington, Harare',
     category: 'solar-towers',
     categoryLabel: 'Solar Tower Lights',
-    capacityOrScale: '80,000 lm F3 High-Mast Units',
+    capacityOrScale: '80,000 lm F3 High Mast Units',
     status: 'Operational',
     summary:
-      'Deployment of autonomous high-mast solar tower lights and ST-F3-480W IP66 floodlights providing uniform night perimeter visibility across heavy freight yards.',
+      'Deployment of autonomous high mast solar tower lights and ST-F3-480W IP66 floodlights providing uniform night perimeter visibility across heavy freight yards.',
     challenge:
-      'Cabling high-mast towers across active container yards required expensive trenching and incurred ongoing diesel tower maintenance costs.',
+      'Cabling high mast towers across active container yards required expensive trenching and incurred ongoing diesel tower maintenance costs.',
     outcome:
       'Zero-trench solar tower installation achieved full perimeter illumination up to 160 lm/W with automated microwave motion dimming.',
     metrics: [
@@ -139,6 +139,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { label: 'Grid Dependency', value: '0%' },
       { label: 'System Availability', value: '99.8%' },
     ],
+    image: MEDIA.portfolioVillaMicrogrid,
     featured: false,
   },
   {
@@ -160,6 +161,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { label: 'Facilities Served', value: '2 Depots' },
       { label: 'LED Lifespan', value: '50,000 hrs' },
     ],
+    image: MEDIA.portfolioAlliedTimbers,
     featured: false,
   },
   {
@@ -181,6 +183,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { label: 'Design Standard', value: 'IEC Utility' },
       { label: 'Scope', value: 'Bankable Study' },
     ],
+    image: MEDIA.portfolioDiscoveryCoin,
     featured: false,
   },
   {
@@ -202,6 +205,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { label: 'Modeling', value: 'PVsyst / CAD' },
       { label: 'Phase Ready', value: 'EPC Spec' },
     ],
+    image: MEDIA.portfolioEpesStudy,
     featured: false,
   },
 ];

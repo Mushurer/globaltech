@@ -1,27 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://globalzw-itech.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://globalzw-itech.com/og-image.jpg</image:loc>
+      <image:title>Global Suntech Solar Street Lights &amp; Traffic Robots Zimbabwe</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://globalzw-itech.com/#catalogue</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://globalzw-itech.com/?section=catalogue</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://globalzw-itech.com/#portfolio</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://globalzw-itech.com/?section=portfolio</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://globalzw-itech.com/?section=contact</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://globalzw-itech.com/#contact</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://globalzw-itech.com/?section=privacy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://globalzw-itech.com/Global-Suntech-Engineering-Portfolio.pdf</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://globalzw-itech.com/assets/aistudio/Global_Suntech___Lighting_Product_Catalogue_62bcb768.pdf</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
   </url>
 </urlset>

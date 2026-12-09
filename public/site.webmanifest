@@ -1,0 +1,16 @@
+{
+  "name": "Global Suntech Zimbabwe",
+  "short_name": "Global Suntech",
+  "description": "Solar street lights, SWARCO solar traffic robots, 80,000 lm solar tower lights, and turnkey commercial solar PV engineered in Harare, Zimbabwe.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0A5C43",
+  "icons": [
+    {
+      "src": "/global-suntech-mark.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

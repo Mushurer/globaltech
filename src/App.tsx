@@ -6,6 +6,7 @@ import { HomeView } from './components/HomeView';
 import { CatalogueView } from './components/CatalogueView';
 import { PortfolioView } from './components/PortfolioView';
 import { ContactView } from './components/ContactView';
+import { PrivacyView } from './components/PrivacyView';
 import { ProductModal } from './components/ProductModal';
 import { ProjectModal } from './components/ProjectModal';
 import { QuoteModal } from './components/QuoteModal';
@@ -35,18 +36,35 @@ const VIEW_SEO: Record<PageView, { title: string; description: string }> = {
     description:
       'Visit Global Suntech at 63 Douglas Road, Workington & Faber Road, Bluffhill, Harare, or call +263 712 421 953 for solar street lighting and traffic tenders.',
   },
+  privacy: {
+    title: 'Privacy Policy | Global Suntech Zimbabwe',
+    description:
+      'Privacy Policy for Global Suntech Zimbabwe covering quote request data, engineering project inquiries, and Harare contact details.',
+  },
 };
 
-function getViewFromHash(): PageView {
+function getViewFromLocation(): PageView {
+  const params = new URLSearchParams(window.location.search);
+  const section = params.get('section')?.toLowerCase();
+  if (section === 'catalogue' || section === 'portfolio' || section === 'contact' || section === 'privacy') {
+    return section;
+  }
+
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (path === 'catalogue' || path === 'portfolio' || path === 'contact' || path === 'privacy') {
+    return path;
+  }
+
   const hash = window.location.hash.replace('#', '').toLowerCase();
   if (hash === 'catalogue') return 'catalogue';
   if (hash === 'portfolio') return 'portfolio';
   if (hash === 'contact') return 'contact';
+  if (hash === 'privacy') return 'privacy';
   return 'home';
 }
 
 export default function App() {
-  const [activeView, setActiveView] = useState<PageView>(() => getViewFromHash());
+  const [activeView, setActiveView] = useState<PageView>(() => getViewFromLocation());
   const [catalogueCategory, setCatalogueCategory] = useState<CatalogueCategory>('all');
   const [selectedProduct, setSelectedProduct] = useState<CatalogueProduct | null>(null);
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
@@ -54,38 +72,51 @@ export default function App() {
   const [quoteSubject, setQuoteSubject] = useState('');
 
   useEffect(() => {
-    const onHashChange = () => {
-      setActiveView(getViewFromHash());
+    const onLocationChange = () => {
+      setActiveView(getViewFromLocation());
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', onLocationChange);
+    window.addEventListener('popstate', onLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', onLocationChange);
+      window.removeEventListener('popstate', onLocationChange);
+    };
   }, []);
 
   useEffect(() => {
     const seo = VIEW_SEO[activeView];
     document.title = seo.title;
 
-    const descMeta = document.querySelector('meta[name="description"]');
-    if (descMeta) {
-      descMeta.setAttribute('content', seo.description);
-    }
+    const setMetaContent = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMetaContent('meta[name="description"]', seo.description);
+    setMetaContent('meta[property="og:title"]', seo.title);
+    setMetaContent('meta[property="og:description"]', seo.description);
+    setMetaContent('meta[name="twitter:title"]', seo.title);
+    setMetaContent('meta[name="twitter:description"]', seo.description);
 
     const baseUrl = window.location.origin + window.location.pathname;
-    const viewUrl = activeView === 'home' ? baseUrl : `${baseUrl}#${activeView}`;
+    const viewUrl = activeView === 'home' ? baseUrl : `${baseUrl}?section=${activeView}`;
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
       canonical.setAttribute('href', viewUrl);
     }
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.setAttribute('content', viewUrl);
-    }
+    setMetaContent('meta[property="og:url"]', viewUrl);
   }, [activeView]);
 
   const handleNavigate = (view: PageView, sectionId?: string) => {
     setActiveView(view);
-    if (window.location.hash !== `#${view}`) {
-      window.history.pushState(null, '', `#${view}`);
+    const targetUrl =
+      view === 'home'
+        ? sectionId
+          ? `${window.location.pathname}#${sectionId}`
+          : window.location.pathname
+        : `${window.location.pathname}?section=${view}`;
+    if (window.location.pathname + window.location.search + window.location.hash !== targetUrl) {
+      window.history.pushState(null, '', targetUrl);
     }
     if (sectionId) {
       setTimeout(() => {
@@ -157,6 +188,13 @@ export default function App() {
 
               {activeView === 'contact' && (
                 <ContactView onOpenQuote={handleOpenQuote} />
+              )}
+
+              {activeView === 'privacy' && (
+                <PrivacyView
+                  onNavigate={handleNavigate}
+                  onOpenQuote={handleOpenQuote}
+                />
               )}
             </motion.div>
           </AnimatePresence>

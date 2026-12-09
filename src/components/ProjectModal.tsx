@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
-import { X, ArrowRight } from 'lucide-react';
+import { X, ArrowRight, FileDown } from 'lucide-react';
 import type { PortfolioProject } from '../data/portfolio';
+import { MEDIA } from '../data/media';
+import { downloadVerifiedPdf } from '../utils/downloadPdf';
 
 interface ProjectModalProps {
   project: PortfolioProject | null;
@@ -102,17 +104,35 @@ export function ProjectModal({ project, onClose, onRequestQuote }: ProjectModalP
             <span className="text-xs text-slate-600">
               Scale: {project.capacityOrScale}
             </span>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onRequestQuote(`Similar deployment to ${project.title}`);
-              }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-md transition-colors cursor-pointer shadow-xs"
-            >
-              <span>Discuss a Similar Project</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={MEDIA.portfolioPdf}
+                download="Global-Suntech-Engineering-Portfolio.pdf"
+                onClick={(e) => {
+                  e.preventDefault();
+                  void downloadVerifiedPdf(
+                    MEDIA.portfolioPdf,
+                    '/assets/aistudio/Global_Suntech_Engineering_Portfolio_2026.pdf',
+                    'Global-Suntech-Engineering-Portfolio.pdf'
+                  );
+                }}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#0A5C43] bg-[#F4F7F6] hover:bg-slate-100 border border-slate-300 rounded-md transition-colors cursor-pointer"
+              >
+                <FileDown className="w-4 h-4" />
+                <span>Download Portfolio PDF</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onRequestQuote(`Similar deployment to ${project.title}`);
+                }}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-md transition-colors cursor-pointer shadow-xs"
+              >
+                <span>Discuss a Similar Project</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
