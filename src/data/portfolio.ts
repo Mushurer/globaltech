@@ -51,7 +51,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { label: 'Peak Delay Reduction', value: '−38%' },
       { label: 'Grid-Outage Uptime', value: '100%' },
     ],
-    image: MEDIA.portfolioHarareCorridor,
+    image: MEDIA.productSolarRobot,
     featured: true,
   },
   {
@@ -107,14 +107,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     capacityOrScale: 'AIO-120 & SP-200 Series',
     status: 'Commissioned',
     summary:
-      'High-efficiency AIO-120 (15,000 lm) and SP-200 split solar streetlights engineered on 8–10 m galvanized poles with 5–7 days rainy-weather LiFePO4 autonomy.',
+      'High-efficiency AIO-120 (15,000 lm) and SP-200 split solar streetlights engineered on 8 to 10 m galvanized poles with 5 to 7 days rainy-weather LiFePO4 autonomy.',
     challenge:
       'Municipal roadways required vandal-resistant, zero-grid lighting capable of running whole-night adaptive dimming through cloudy rainy seasons.',
     outcome:
-      'Delivered uniform roadway lux levels across 20–40 m pole spacing with 2,000+ cycle Grade A LiFePO4 battery longevity.',
+      'Delivered uniform roadway lux levels across 20 to 40 m pole spacing with 2,000+ cycle Grade A LiFePO4 battery longevity.',
     metrics: [
       { label: 'Output Per Pole', value: '15,000 lm' },
-      { label: 'Rainy-Day Backup', value: '5–7 Days' },
+      { label: 'Rainy-Day Backup', value: '5 to 7 Days' },
       { label: 'Cell Efficiency', value: '24%' },
     ],
     image: '/assets/aistudio/Dengmall_6000w_Led_Solar_Street_Light_Outdoor_Dusk_To_Dawn_Commercial_Security_fb1b478b.jpg',

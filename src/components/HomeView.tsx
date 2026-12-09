@@ -1,23 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import {
   ArrowRight,
-  ChevronRight,
+  ChevronDown,
   ClipboardCheck,
   Compass,
-  Cpu,
   FileDown,
   Headset,
   Lightbulb,
+  MapPin,
   Search,
   ShieldCheck,
-  Sun,
   TowerControl,
   TrafficCone,
   Wrench,
   Zap,
 } from 'lucide-react';
-import { MEDIA } from '../data/media';
+import { MEDIA, SUPPLIER_LOGOS } from '../data/media';
 import {
   CATALOGUE_CATEGORIES,
   CATALOGUE_PRODUCTS,
@@ -28,6 +27,7 @@ import { PORTFOLIO_PROJECTS, type PortfolioProject } from '../data/portfolio';
 import type { PageView } from './Navbar';
 import { OfficeLocationMap } from './OfficeLocationMap';
 import { MotionReveal } from './MotionReveal';
+import { ProductSchematic } from './ProductSchematic';
 
 interface HomeViewProps {
   onNavigate: (view: PageView, sectionId?: string) => void;
@@ -37,39 +37,26 @@ interface HomeViewProps {
   onOpenQuote: (subject?: string) => void;
 }
 
-const CAPABILITIES = [
+const HERO_PILLARS = [
   {
     title: 'Street Solar Lights',
-    description: 'AIO & SP/SY/SH roadways up to 18,000 lm with LiFePO4.',
+    subtitle: 'AIO & Split luminaires up to 18,000 lm',
     icon: Lightbulb,
     category: 'street-solar' as CatalogueCategory,
   },
   {
-    title: 'Solar Robots (Traffic)',
-    description: 'Off-grid adaptive traffic signals & 300 mm LED heads.',
+    title: 'Solar Traffic Robots',
+    subtitle: 'Off-grid ITC-3 & E100 smart corridors',
     icon: TrafficCone,
     category: 'solar-robots' as CatalogueCategory,
   },
   {
     title: 'Solar Tower Lights',
-    description: 'High-mast & F3 floodlights up to 80,000 lm IP66.',
+    subtitle: 'High-mast F3 floodlights up to 80,000 lm',
     icon: TowerControl,
     category: 'solar-towers' as CatalogueCategory,
   },
-  {
-    title: 'Signal Controllers',
-    description: 'SWARCO ITC-3, E100 & SW200 corridor automation.',
-    icon: Cpu,
-    category: 'solar-robots' as CatalogueCategory,
-  },
-  {
-    title: 'Commercial PV',
-    description: 'Turnkey 50 kW to 10 MW industrial solar engineering.',
-    icon: Sun,
-    category: 'all' as CatalogueCategory,
-  },
 ];
-
 
 interface MetricItem {
   target: number;
@@ -77,24 +64,15 @@ interface MetricItem {
   prefix?: string;
   suffix: string;
   label: string;
-  showOnMobile: boolean;
 }
 
-const METRICS: MetricItem[] = [
-  { target: 40, decimals: 0, suffix: '+', label: 'Harare Smart Junctions', showOnMobile: true },
-  { target: 17.5, decimals: 1, suffix: ' MW+', label: 'Utility PV Feasibility', showOnMobile: true },
-  { target: 160, decimals: 0, suffix: ' lm/W', label: 'Peak LED Efficacy', showOnMobile: false },
-  { target: 7, decimals: 0, prefix: '5–', suffix: ' Days', label: 'Rainy-Day Autonomy', showOnMobile: false },
-  { target: 100, decimals: 0, suffix: '%', label: 'Load-Shedding Uptime', showOnMobile: true },
+const ABOUT_METRICS: MetricItem[] = [
+  { target: 40, decimals: 0, suffix: '+', label: 'Harare Smart Junctions' },
+  { target: 17.5, decimals: 1, suffix: ' MW+', label: 'Utility PV Studies' },
+  { target: 160, decimals: 0, suffix: ' lm/W', label: 'Peak LED Efficacy' },
 ];
 
-function CountUpValue({
-  item,
-  start,
-}: {
-  item: MetricItem;
-  start: boolean;
-}) {
+function CountUpValue({ item, start }: { item: MetricItem; start: boolean }) {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -108,13 +86,12 @@ function CountUpValue({
     }
 
     let rafId = 0;
-    const duration = 1200;
+    const duration = 1100;
     const startTime = performance.now();
 
     const step = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Ease-out cubic settling curve
       const eased = 1 - Math.pow(1 - progress, 3);
       setCurrent(item.target * eased);
       if (progress < 1) {
@@ -129,9 +106,7 @@ function CountUpValue({
   }, [start, item.target]);
 
   const formatted =
-    item.decimals > 0
-      ? current.toFixed(item.decimals)
-      : Math.round(current).toString();
+    item.decimals > 0 ? current.toFixed(item.decimals) : Math.round(current).toString();
 
   return (
     <span>
@@ -144,36 +119,52 @@ function CountUpValue({
 
 const PROCESS_STEPS = [
   {
+    number: '01',
     icon: Compass,
-    title: 'Site Audit',
-    desc: 'Solar irradiance, traffic flow & structural pole survey.',
+    title: 'Site Audit & Irradiance Survey',
+    desc: 'Solar horizon shading assessment, junction traffic volume logging, and structural pole soil checks.',
   },
   {
+    number: '02',
     icon: ClipboardCheck,
-    title: 'Engineering',
-    desc: 'Software pole analysis, LiFePO4 sizing & optical layout.',
+    title: 'Optical & Battery Engineering',
+    desc: 'Photometric pole spacing calculations, 5 to 7 day LiFePO4 autonomy sizing, and EN 12368 signal timing.',
   },
   {
+    number: '03',
     icon: Wrench,
-    title: 'Installation',
-    desc: 'Galvanized erection, ITC-3 commissioning & load testing.',
+    title: 'Civil Erection & Commissioning',
+    desc: 'Hot-dip galvanized mast installation, ITC-3/E100 cabinet wiring, inductive loop calibration, and load tests.',
   },
   {
+    number: '04',
     icon: Headset,
-    title: 'Support',
-    desc: 'Remote NTCIP diagnostics, maintenance & 3-year warranty.',
+    title: 'Telematics & Field Support',
+    desc: 'Remote NTCIP/GSM fault diagnostics, preventative battery health checks, and Harare-based field servicing.',
   },
 ];
 
-const PARTNERS = [
-  'SWARCO Denmark',
-  'City of Harare',
-  'Bestpork (Pvt) Ltd',
-  'Allied Timbers',
-  'Discovery Coin',
-  'The Villa Estate',
-  'Energy & Power',
-  'Global Sun Energy',
+const FAQS = [
+  {
+    question: 'How long do Global Suntech solar street lights operate during rainy weather?',
+    answer:
+      'Every AIO and Split street solar luminaire uses Grade A LiFePO4 battery packs coupled with high-efficiency monocrystalline PV modules and multi-peak MPPT smart dimming controllers, engineered for 5 to 7 consecutive rainy or overcast days without grid backup.',
+  },
+  {
+    question: 'Can your solar traffic robot controllers run continuously through grid load-shedding?',
+    answer:
+      'Yes. Our SWARCO ITC-3, E100, and SW200 traffic signal systems operate independently on off-grid solar PV and buffered battery banks, delivering 100% intersection uptime across 40+ commissioned Harare junctions.',
+  },
+  {
+    question: 'Do you handle both hardware supply and turnkey installation across Zimbabwe?',
+    answer:
+      'From our Workington engineering hub and Bluffhill offices in Harare, our crews manage full turnkey delivery covering structural pole foundations, trenchless solar tower rigging, signal phasing, and municipal handover.',
+  },
+  {
+    question: 'Are replacement batteries, signal heads, and controller boards stocked locally?',
+    answer:
+      'Yes. We stock EN 12368 LED traffic signal modules, countdown timers, pedestrian push buttons, LiFePO4 packs, and modular rack cards in Harare for rapid corridor maintenance.',
+  },
 ];
 
 export function HomeView({
@@ -184,10 +175,19 @@ export function HomeView({
   onOpenQuote,
 }: HomeViewProps) {
   const featuredProjects = PORTFOLIO_PROJECTS.filter((p) => p.featured).slice(0, 4);
-  const metricsRef = useRef<HTMLElement | null>(null);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const metricsRef = useRef<HTMLDivElement | null>(null);
   const [metricsVisible, setMetricsVisible] = useState(false);
   const [solutionsCategory, setSolutionsCategory] = useState<CatalogueCategory>('all');
   const [solutionsQuery, setSolutionsQuery] = useState('');
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
 
   const filteredSolutions = useMemo(() => {
     const q = solutionsQuery.trim().toLowerCase();
@@ -223,215 +223,303 @@ export function HomeView({
   return (
     <div>
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[580px] lg:min-h-[650px] flex items-center overflow-hidden bg-[#0D1317]">
-        <img
-          src={MEDIA.heroSolarInfrastructure}
-          alt="Off-grid solar-powered street light pole against dusk sky with high-mast tower floodlights"
-          width={1600}
-          height={1000}
-          loading="eager"
-          fetchPriority="high"
-          decoding="sync"
-          className="absolute inset-0 w-full h-full object-cover object-[72%_25%] sm:object-[62%_22%]"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#090F13]/92 via-[#090F13]/65 to-[#090F13]/20"
-          aria-hidden="true"
-        />
+      <section
+        ref={heroRef}
+        id="top"
+        className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden bg-[#0A5C43] text-white"
+      >
+        <motion.div
+          style={{ y: bgY, scale: bgScale }}
+          className="absolute inset-0 will-change-transform"
+        >
+          <img
+            src={MEDIA.heroSolarInfrastructure}
+            alt="Off-grid solar-powered street light pole against dusk sky with high-mast tower floodlights"
+            width={1600}
+            height={1000}
+            loading="eager"
+            fetchPriority="high"
+            decoding="sync"
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover object-[72%_25%] sm:object-[62%_22%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#062E22]/55 via-[#0A5C43]/36 to-[#062E22]/60 lg:bg-gradient-to-r lg:from-[#062E22]/68 lg:via-[#0A5C43]/38 lg:to-[#0A5C43]/10"
+          />
+        </motion.div>
 
-        <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl space-y-6"
-          >
-            <h1
-              className="font-display font-extrabold tracking-tight leading-[0.98] text-white text-balance drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)]"
-              style={{ fontSize: 'clamp(2.6rem, 5vw, 4.25rem)' }}
+        <div className="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div className="max-w-xl lg:max-w-[40rem]">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="text-xs sm:text-sm font-semibold tracking-wider text-slate-200 mb-2 drop-shadow-[0_1px_6px_rgba(6, 46, 34,0.65)]"
             >
-              Solar Power &amp; Smart Traffic.
-              <span className="block text-[#2DD4A8] mt-1">Built for Resilience.</span>
+              Solar Infrastructure &amp; Intelligent Traffic Systems
+            </motion.p>
+
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[3rem] font-extrabold tracking-tight text-white leading-[1.08] text-balance drop-shadow-[0_2px_12px_rgba(6, 46, 34,0.6)]">
+              <span className="block overflow-hidden">
+                <motion.span
+                  initial={{ y: '100%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  className="block"
+                >
+                  Solar Power &amp; Smart Traffic.
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden mt-1">
+                <motion.span
+                  initial={{ y: '100%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                  className="block text-slate-100"
+                >
+                  Built for Resilience.
+                </motion.span>
+              </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-100 leading-relaxed max-w-xl drop-shadow-[0_1px_10px_rgba(0,0,0,0.7)]">
-              Global Suntech engineers street solar lights, solar traffic robots, and high-mast solar tower lighting in Harare for continuous off-grid performance.
-            </p>
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-4 text-sm sm:text-base text-slate-100 leading-relaxed max-w-xl drop-shadow-[0_1px_8px_rgba(6, 46, 34,0.65)]"
+            >
+              Global Suntech engineers street solar lights, solar traffic robots, and high-mast solar tower lighting in Harare for continuous off-grid performance across Zimbabwe.
+            </motion.p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <button
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 flex flex-row items-center gap-2.5 sm:gap-3"
+            >
+              <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => onNavigate('catalogue')}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#0D7354] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
+                className="group flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-md bg-white px-3.5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-[#0A5C43] hover:bg-slate-100 transition-colors cursor-pointer shadow-lg shadow-[#062E22]/40 whitespace-nowrap"
               >
                 <span>Explore Catalogue</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+              </motion.button>
+              <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => onNavigate('portfolio')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#0B1014]/65 hover:bg-[#0B1014]/85 border border-white/40 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer backdrop-blur-[2px]"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center rounded-md border border-white/50 bg-[#062E22]/55 backdrop-blur-xs px-3.5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white hover:border-white hover:bg-[#0A5C43]/80 transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>View Portfolio</span>
-              </button>
-            </div>
+                View Portfolio
+              </motion.button>
+            </motion.div>
+          </div>
 
-            <div className="pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-200">
-              <button
-                type="button"
-                onClick={() => onSelectCatalogueCategory('street-solar')}
-                className="inline-flex items-center gap-1.5 hover:text-[#2DD4A8] transition-colors cursor-pointer"
-              >
-                <span>Street Solar Lights</span>
-                <ArrowRight className="w-3 h-3 text-[#2DD4A8]" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onSelectCatalogueCategory('solar-robots')}
-                className="inline-flex items-center gap-1.5 hover:text-[#2DD4A8] transition-colors cursor-pointer"
-              >
-                <span>Solar Traffic Robots</span>
-                <ArrowRight className="w-3 h-3 text-[#2DD4A8]" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onSelectCatalogueCategory('solar-towers')}
-                className="inline-flex items-center gap-1.5 hover:text-[#2DD4A8] transition-colors cursor-pointer"
-              >
-                <span>Solar Tower Lights</span>
-                <ArrowRight className="w-3 h-3 text-[#2DD4A8]" />
-              </button>
-            </div>
+          {/* Clean bottom division quick links (no white divider line above) */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-10 max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6"
+          >
+            {HERO_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <motion.button
+                  key={pillar.title}
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: 0.18 }}
+                  onClick={() => onSelectCatalogueCategory(pillar.category)}
+                  className="group flex items-center gap-3 text-left cursor-pointer"
+                >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#0A5C43]/85 border border-[#939598]/60 text-white backdrop-blur-xs group-hover:bg-[#084A36] transition-colors">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-white leading-tight drop-shadow-xs group-hover:underline underline-offset-2">
+                      {pillar.title}
+                    </p>
+                    <p className="text-xs text-slate-200 mt-0.5 leading-snug">
+                      {pillar.subtitle}
+                    </p>
+                  </div>
+                </motion.button>
+              );
+            })}
           </motion.div>
         </div>
       </section>
 
-      {/* 2. CORE INFRASTRUCTURE CAPABILITIES STRIP (Full-Bleed Continuous Left-to-Right Loop) */}
-      <section
-        className="w-full bg-white border-b border-slate-200 overflow-hidden"
-        aria-label="Core Solar and Traffic Divisions"
-      >
-        <div className="marquee-wrapper relative w-full overflow-hidden">
-          <div className="animate-marquee-ltr">
-            {[0, 1].map((loopIndex) => (
+      {/* 2. WHO WE ARE / ENGINEERING ADVANTAGE */}
+      <section id="about" className="bg-[#F4F7F6] py-16 sm:py-20 lg:py-24 border-y border-slate-200/70">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
+            <div className="lg:col-span-6 flex flex-col">
+              <MotionReveal className="group relative flex-1 min-h-[280px] sm:min-h-[380px] overflow-hidden rounded-xl border border-slate-200 shadow-sm bg-white">
+                <img
+                  src={MEDIA.ctaEngineeringTeam}
+                  alt="High-efficiency monocrystalline solar photovoltaic panel array at dusk"
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                <div className="absolute bottom-4 left-4 right-4 sm:right-auto rounded-lg bg-[#0A5C43]/92 backdrop-blur-xs px-4 py-3 text-white border border-white/10">
+                  <p className="text-xs font-semibold text-slate-300">On-Site Discipline</p>
+                  <p className="mt-0.5 text-sm font-medium text-white">
+                    Turnkey solar &amp; ITS commissioning across Zimbabwe
+                  </p>
+                </div>
+              </MotionReveal>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col justify-center">
+              <MotionReveal>
+                <p className="text-sm font-semibold text-[#55575A] tracking-wide">
+                  Who We Are
+                </p>
+                <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A5C43] text-balance">
+                  Engineered for Uninterrupted Off-Grid Performance
+                </h2>
+                <p className="mt-4 text-base text-slate-700 leading-relaxed">
+                  Operating from Workington and Bluffhill in Harare, Global Suntech designs, supplies, and commissions heavy-duty solar streetlights, adaptive traffic signal robots, and high-mast tower arrays.
+                </p>
+                <p className="mt-3 text-base text-slate-600 leading-relaxed">
+                  In partnership with SWARCO Denmark, our installations combine Grade A LiFePO4 battery banks, EN 12368 optics, and precision structural engineering to eliminate blackout downtime.
+                </p>
+              </MotionReveal>
+
               <div
-                key={loopIndex}
-                className="flex items-stretch divide-x divide-slate-200 border-r border-slate-200 shrink-0"
-                aria-hidden={loopIndex === 1 ? true : undefined}
+                ref={metricsRef}
+                className="mt-8 grid grid-cols-3 gap-4 border-y border-slate-200 py-6"
               >
-                {CAPABILITIES.map((cap) => {
-                  const Icon = cap.icon;
-                  return (
-                    <button
-                      key={`${loopIndex}-${cap.title}`}
-                      type="button"
-                      tabIndex={loopIndex === 1 ? -1 : 0}
-                      onClick={() => {
-                        if (cap.title === 'Commercial PV') {
-                          onNavigate('portfolio');
-                        } else {
-                          setSolutionsCategory(cap.category);
-                          document.getElementById('solutions')?.scrollIntoView({ behavior: 'smooth' });
-                        }
-                      }}
-                      className="group text-left w-[260px] sm:w-[300px] lg:w-[20vw] lg:min-w-[260px] py-6 px-6 hover:bg-slate-50 transition-colors flex flex-col justify-between gap-3 shrink-0 cursor-pointer"
-                    >
-                      <Icon className="w-6 h-6 text-[#0A5C43] stroke-[1.75]" />
-                      <div>
-                        <h3 className="text-base font-display font-bold tracking-tight text-slate-900 group-hover:text-[#0A5C43] transition-colors whitespace-nowrap">
-                          {cap.title}
-                        </h3>
-                        <p className="text-xs text-slate-600 leading-relaxed mt-1">
-                          {cap.description}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
+                {ABOUT_METRICS.map((item) => (
+                  <div key={item.label}>
+                    <p className="font-display text-2xl sm:text-4xl font-extrabold tabular-nums text-[#0A5C43]">
+                      <CountUpValue item={item} start={metricsVisible} />
+                    </p>
+                    <p className="mt-1 text-xs sm:text-sm font-medium text-slate-600 leading-snug">
+                      {item.label}
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
+
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <motion.div
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.18 }}
+                  className="h-full rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-sm"
+                >
+                  <div className="flex items-center gap-2 text-[#0A5C43]">
+                    <ShieldCheck className="h-4 w-4 text-[#0A5C43] shrink-0" aria-hidden="true" />
+                    <h3 className="font-display text-sm font-bold">5 to 7 Days Rainy Autonomy</h3>
+                  </div>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Oversized monocrystalline PV arrays and intelligent MPPT controllers sustain full night output through overcast weeks.
+                  </p>
+                </motion.div>
+
+                <motion.div
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.18 }}
+                  className="h-full rounded-xl border border-slate-200 bg-white p-5 transition-shadow hover:shadow-sm"
+                >
+                  <div className="flex items-center gap-2 text-[#0A5C43]">
+                    <Zap className="h-4 w-4 text-[#0A5C43] shrink-0" aria-hidden="true" />
+                    <h3 className="font-display text-sm font-bold">SWARCO &amp; EN 12368</h3>
+                  </div>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Anti-phantom optical signal lenses and adaptive controllers certified for high-volume arterial corridors.
+                  </p>
+                </motion.div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. SOLUTIONS & COMPLETE CATALOGUE SHOWCASE */}
-      <section id="solutions" className="bg-[#F8FAFC] py-16 sm:py-20 border-b border-slate-200 scroll-mt-16">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <MotionReveal>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 pb-6">
-              <div>
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0A5C43]">
-                  Complete Hardware Lineup ({CATALOGUE_PRODUCTS.length} Systems)
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 mt-1">
-                  Solar Lighting, Traffic Robots &amp; Tower Solutions
-                </h2>
-                <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-                  Every system from our official lighting and ITS catalogue—complete with hardware specifications, model ratings, and direct engineering quotation.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <a
-                  href="/assets/aistudio/Global_Suntech___Lighting_Product_Catalogue_62bcb768.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-sm transition-colors whitespace-nowrap"
-                >
-                  <FileDown className="w-3.5 h-3.5 text-[#0A5C43]" />
-                  <span>PDF Catalogue</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('catalogue')}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-sm transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <span>Full Catalogue View</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
+      {/* 3. HARDWARE CATALOGUE / SOLUTIONS SHOWCASE */}
+      <section id="solutions" className="bg-white py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <MotionReveal className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold text-[#55575A] tracking-wide">
+              Hardware &amp; Systems
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A5C43] text-balance">
+              Solar Lighting &amp; Smart Traffic Solutions
+            </h2>
+            <p className="mt-3 text-base text-slate-600 leading-relaxed">
+              Explore technical datasheets across our integrated solar streetlights, adaptive traffic controllers, LED signal heads, and high-mast tower floodlights.
+            </p>
           </MotionReveal>
 
-          {/* Filter Tabs & Search inside Solutions */}
-          <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          {/* Segmented Filter Bar & Search */}
+          <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
             <div
-              className="flex flex-wrap items-center gap-1.5 p-1 bg-white border border-slate-200 rounded-sm"
+              className="inline-flex flex-wrap items-center gap-1.5 rounded-lg bg-slate-100 p-1"
               role="tablist"
               aria-label="Filter Solutions Products"
             >
-              {CATALOGUE_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={solutionsCategory === cat.id}
-                  onClick={() => setSolutionsCategory(cat.id)}
-                  className={`px-3.5 py-2 text-xs font-semibold rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    solutionsCategory === cat.id
-                      ? 'bg-[#0A5C43] text-white'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
+              {CATALOGUE_CATEGORIES.map((cat) => {
+                const isActive = solutionsCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setSolutionsCategory(cat.id)}
+                    className={`relative rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      isActive ? 'text-white' : 'text-slate-700 hover:text-[#0A5C43]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="homeSolutionsFilterActive"
+                        transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                        className="absolute inset-0 rounded-md bg-[#0A5C43]"
+                      />
+                    )}
+                    <span className="relative z-10">{cat.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="search"
-                value={solutionsQuery}
-                onChange={(e) => setSolutionsQuery(e.target.value)}
-                placeholder="Search AIO-120, ITC-3, F3..."
-                aria-label="Search solutions products"
-                className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
-              />
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="relative w-full sm:w-64">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  value={solutionsQuery}
+                  onChange={(e) => setSolutionsQuery(e.target.value)}
+                  placeholder="Search AIO-120, ITC-3, F3..."
+                  aria-label="Search solutions products"
+                  className="w-full rounded-lg border border-slate-300 bg-white pl-10 pr-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#084A36] focus:outline-none focus:ring-2 focus:ring-[#084A36]/15"
+                />
+              </div>
+
+              <a
+                href="/assets/aistudio/Global_Suntech___Lighting_Product_Catalogue_62bcb768.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#0A5C43] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+              >
+                <FileDown className="w-3.5 h-3.5 text-[#0A5C43]" />
+                <span>PDF Catalogue</span>
+              </a>
             </div>
           </div>
 
           {filteredSolutions.length === 0 ? (
-            <div className="p-10 text-center bg-white border border-slate-200 space-y-3">
+            <div className="p-10 text-center rounded-xl bg-[#F4F7F6] border border-slate-200 space-y-3">
               <p className="text-sm font-medium text-slate-900">
                 No products matched &ldquo;{solutionsQuery}&rdquo;.
               </p>
@@ -441,336 +529,417 @@ export function HomeView({
                   setSolutionsQuery('');
                   setSolutionsCategory('all');
                 }}
-                className="text-xs font-semibold text-[#0A5C43] hover:text-[#084A36] cursor-pointer"
+                className="text-xs font-semibold text-[#0A5C43] hover:text-[#084A36] underline underline-offset-4 cursor-pointer"
               >
                 Show all solutions
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredSolutions.map((product, index) => (
-                <MotionReveal key={product.id} delay={Math.min(index * 0.04, 0.2)} className="flex">
-                  <article className="group bg-white border border-slate-200 hover:border-[#0A5C43] transition-colors flex flex-col justify-between w-full">
-                    <div>
-                      <div className="aspect-[4/3] w-full overflow-hidden bg-white border-b border-slate-200 flex items-center justify-center">
-                        {product.image && (
-                          <img
-                            src={product.image}
-                            alt={product.name}
-                            loading="lazy"
-                            decoding="async"
-                            className={`w-full h-full group-hover:scale-[1.03] transition-transform duration-300 ${
-                              product.id === 'solar-tower-mobile-mast' ? 'object-cover' : 'object-contain p-2'
-                            }`}
-                          />
-                        )}
-                      </div>
-                      <div className="p-6 space-y-2.5">
-                        <div className="flex items-center gap-2 text-xs text-slate-500">
-                          <span>{product.categoryLabel}</span>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-mono font-bold text-slate-600 tabular-nums">
-                            {product.keyMetric}
-                          </span>
-                        </div>
-                        <h3 className="text-2xl font-display font-bold tracking-tight text-slate-900">
-                          {product.name}
-                        </h3>
-                        <div className="text-xs font-mono font-medium text-[#0A5C43]">
-                          {product.seriesCode}
-                        </div>
-                        <p className="text-sm text-slate-700 leading-relaxed pt-1">
-                          {product.summary}
-                        </p>
-                      </div>
+                <motion.article
+                  key={product.id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: (index % 3) * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -4 }}
+                  className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow duration-200 hover:border-[#0D7354]/40 hover:shadow-lg"
+                >
+                  {/* Signature top sweep accent bar */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-0 right-0 z-10 h-1 origin-left scale-x-0 bg-[#0A5C43] transition-transform duration-300 group-hover:scale-x-100"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(product)}
+                    className="relative aspect-[4/3] w-full overflow-hidden bg-white border-b border-slate-100 flex items-center justify-center cursor-pointer"
+                    aria-label={`Inspect technical datasheet for ${product.name}`}
+                  >
+                    {product.image ? (
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.05]"
+                      />
+                    ) : (
+                      <ProductSchematic
+                        type={product.schematicType}
+                        className="w-full h-full border-b-0"
+                      />
+                    )}
+                  </button>
+
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-xs font-bold tabular-nums text-[#0A5C43]">
+                        {String(index + 1).padStart(2, '0')}. {product.categoryLabel}
+                      </span>
+                      <span className="text-xs font-mono font-semibold text-[#55575A] tabular-nums">
+                        {product.keyMetric}
+                      </span>
                     </div>
 
-                    <div className="px-6 pb-6 pt-3 flex items-center justify-between border-t border-slate-100 mt-2">
+                    <h3 className="mt-2 font-display text-xl font-bold text-[#0A5C43]">
+                      {product.name}
+                    </h3>
+                    <div className="mt-0.5 text-xs font-mono font-medium text-[#0D7354]">
+                      {product.seriesCode}
+                    </div>
+                    <p className="mt-2.5 flex-1 text-sm text-slate-600 leading-relaxed">
+                      {product.summary}
+                    </p>
+
+                    <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A5C43] hover:text-[#084A36] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A5C43] hover:text-[#0D7354] transition-colors cursor-pointer"
                       >
-                        <span>View Datasheet</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <span>Explore full specs</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </button>
                       <button
                         type="button"
                         onClick={() => onOpenQuote(`${product.name} (${product.seriesCode})`)}
-                        className="text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                        className="text-xs font-semibold text-[#55575A] hover:text-[#0A5C43] transition-colors cursor-pointer"
                       >
                         Request Quote
                       </button>
                     </div>
-                  </article>
-                </MotionReveal>
+                  </div>
+                </motion.article>
               ))}
             </div>
           )}
         </div>
       </section>
 
-      {/* 4. CORPORATE RELIABILITY ACCENT BAND */}
-      <section className="bg-[#0A5C43] text-white">
-        <MotionReveal direction="none">
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="flex items-start sm:items-center gap-4">
-              <ShieldCheck className="w-8 h-8 shrink-0 stroke-[2]" aria-hidden="true" />
-              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
-                <h2 className="text-2xl font-display font-extrabold tracking-tight whitespace-nowrap">
-                  Off-Grid Reliability. Always.
-                </h2>
-                <p className="text-sm font-medium text-teal-50/95 max-w-xl">
-                  Engineered for continuous load-shedding resilience using Grade A LiFePO4 storage, monocrystalline PV arrays, and EN 12368 certified optics.
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => onOpenQuote('Engineering Standards & Tender Specification')}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold tracking-wide text-slate-900 bg-white hover:bg-slate-100 rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Request Technical Dossier</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </MotionReveal>
-      </section>
-
-      {/* 5. QUANTIFIED IMPACT METRICS STRIP (1 Row: 3 on Mobile, 5 on Desktop + Count-Up on Scroll) */}
-      <section ref={metricsRef} className="bg-white border-b border-slate-200">
-        <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10">
-          <div className="grid grid-cols-3 md:grid-cols-5 divide-x divide-slate-200">
-            {METRICS.map((item) => (
-              <div
-                key={item.label}
-                className={`${
-                  item.showOnMobile ? 'block' : 'hidden md:block'
-                } px-2 sm:px-4 lg:px-6 text-center`}
-              >
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[#0A5C43] tabular-nums whitespace-nowrap">
-                  <CountUpValue item={item} start={metricsVisible} />
-                </div>
-                <div className="text-[11px] sm:text-xs font-medium text-slate-600 mt-1 tracking-wide leading-snug">
-                  {item.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. FEATURED PROJECTS (REDESIGNED PORTFOLIO PREVIEW) */}
-      <section className="bg-[#F8FAFC] py-16 sm:py-20 border-b border-slate-200">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <MotionReveal>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-              <div>
-                <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900">
-                  Featured Projects
-                </h2>
-                <p className="text-sm text-slate-600 mt-1">
-                  Verified municipal traffic intersections, roadway solar rollouts, and industrial PV plants.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('portfolio')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A5C43] hover:text-[#084A36] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span>View All Projects</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </MotionReveal>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {featuredProjects.map((project, index) => (
-              <MotionReveal key={project.id} delay={index * 0.07} className="flex">
-                <article className="bg-white border border-slate-200 hover:border-[#0A5C43] transition-colors flex flex-col justify-between w-full">
-                  <div>
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100 border-b border-slate-200">
-                      {project.image && (
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover"
-                        />
-                      )}
-                    </div>
-                    <div className="p-5 space-y-2">
-                      <h3 className="text-lg font-display font-bold tracking-tight text-slate-900 leading-snug">
-                        {project.title}
-                      </h3>
-                      <div className="text-xs text-slate-500">
-                        <span>{project.location}</span>
-                        <span aria-hidden="true"> · </span>
-                        <span className="text-slate-600 font-bold">{project.capacityOrScale}</span>
-                      </div>
-                      <p className="text-xs text-slate-700 leading-relaxed pt-1 line-clamp-3">
-                        {project.summary}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="px-5 pb-5 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(project)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A5C43] hover:text-[#084A36] transition-colors cursor-pointer"
-                    >
-                      <span>View Case Study</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </article>
-              </MotionReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. OUR PROCESS (Crisp White) */}
-      <section id="process" className="bg-white py-16 sm:py-20 border-b border-slate-200">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <MotionReveal>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 mb-10">
-              Our Engineering Process
+      {/* 4. ENGINEERING PROCESS & STANDARDS (Subtle Motif Canvas) */}
+      <section id="process" className="bg-brand-motif py-16 sm:py-20 border-t border-slate-200/70">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <MotionReveal className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold text-[#55575A] tracking-wide">
+              Our Standards
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A5C43]">
+              Turnkey Engineering Delivery
             </h2>
+            <p className="mt-3 text-base text-slate-600 leading-relaxed">
+              Disciplined design, photometric verification, and commissioning protocols built for African municipal and industrial corridors.
+            </p>
           </MotionReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step, index) => {
               const Icon = step.icon;
               return (
-                <MotionReveal key={step.title} delay={index * 0.08}>
-                  <div className="relative flex items-start gap-4">
-                    <Icon
-                      className="w-8 h-8 shrink-0 text-[#0A5C43] stroke-[1.75] mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div className="space-y-1 pr-4">
-                      <h3 className="text-xl font-display font-bold tracking-tight text-slate-900">
-                        {step.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        {step.desc}
-                      </p>
+                <motion.div
+                  key={step.title}
+                  initial={{ opacity: 0, y: 28, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.48,
+                    delay: (index % 4) * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -3 }}
+                  className="group rounded-xl border border-slate-200 bg-white p-5 transition-all duration-200 hover:border-[#0D7354]/35 hover:shadow-sm"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0A5C43] text-white transition-transform duration-200 group-hover:scale-105">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
-                    {index < PROCESS_STEPS.length - 1 && (
-                      <ChevronRight
-                        className="hidden lg:block w-5 h-5 text-slate-300 absolute right-0 top-2"
-                        aria-hidden="true"
-                      />
-                    )}
+                    <h3 className="font-display text-base font-bold text-[#0A5C43]">
+                      {step.number}. {step.title}
+                    </h3>
                   </div>
-                </MotionReveal>
+                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                    {step.desc}
+                  </p>
+                </motion.div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 8. TRUSTED BY INDUSTRY LEADERS & PROOF */}
-      <section className="bg-[#F8FAFC] py-16 border-b border-slate-200 overflow-hidden">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <MotionReveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5">
-                <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900">
-                  Trusted by Industry &amp; Municipal Leaders
-                </h2>
-                <p className="text-sm text-slate-600 mt-2">
-                  Delivering off-grid traffic automation, roadway solar lighting, and megawatt-scale PV engineering across Zimbabwe.
-                </p>
-              </div>
+      {/* 5. SELECTED PROJECTS ACROSS ZIMBABWE */}
+      <section className="bg-white py-16 sm:py-20 lg:py-24 border-t border-slate-200/70">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <MotionReveal className="max-w-xl">
+              <p className="text-sm font-semibold text-[#55575A] tracking-wide">
+                Our Work
+              </p>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A5C43]">
+                Featured Deployments Across Zimbabwe
+              </h2>
+              <p className="mt-3 text-base text-slate-600 leading-relaxed">
+                Verified municipal solar traffic corridors, roadway lighting rollouts, industrial high-mast yards, and megawatt PV studies.
+              </p>
+            </MotionReveal>
 
-              <div className="lg:col-span-7">
-                <figure className="p-6 sm:p-7 bg-white border border-slate-200 space-y-4">
-                  <Zap className="w-6 h-6 text-[#0A5C43]" aria-hidden="true" />
-                  <blockquote className="text-base sm:text-lg text-slate-800 leading-relaxed">
-                    &ldquo;Transitioning our arterial intersections to Global Suntech solar traffic controllers eliminated grid-outage blackouts across peak commuter hours and cut corridor wait times measurably within the first month.&rdquo;
-                  </blockquote>
-                  <figcaption className="pt-2 border-t border-slate-200 text-xs text-slate-600">
-                    <span className="font-semibold text-slate-900">Engineer T. Chikwanda</span>
-                    <span aria-hidden="true"> · </span>
-                    <span>Municipal Traffic Infrastructure Lead, Harare</span>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-          </MotionReveal>
-
-          {/* Desktop: Single 8-column Row */}
-          <div className="hidden lg:grid lg:grid-cols-8 gap-2.5">
-            {PARTNERS.map((partner) => (
-              <div
-                key={partner}
-                className="px-2.5 py-4 bg-white border border-slate-200 text-center text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center whitespace-nowrap"
+            <MotionReveal delay={0.06}>
+              <button
+                type="button"
+                onClick={() => onNavigate('portfolio')}
+                className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0A5C43] hover:border-[#0A5C43] hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                {partner}
-              </div>
-            ))}
+                <span>View Full Portfolio</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </MotionReveal>
           </div>
-        </div>
 
-        {/* Mobile / Tablet: Single-row Left-to-Right Continuous Loop */}
-        <div className="lg:hidden mt-8 marquee-wrapper relative w-full overflow-hidden">
-          <div className="animate-marquee-ltr">
-            {[0, 1].map((loopIndex) => (
-              <div
-                key={loopIndex}
-                className="flex items-stretch gap-3 pr-3 shrink-0"
-                aria-hidden={loopIndex === 1 ? true : undefined}
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {featuredProjects.map((project, index) => (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{
+                  duration: 0.45,
+                  delay: (index % 2) * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -4 }}
+                className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow duration-200 hover:border-[#0D7354]/40 hover:shadow-lg"
               >
-                {PARTNERS.map((partner) => (
-                  <div
-                    key={`${loopIndex}-${partner}`}
-                    className="px-5 py-3.5 bg-white border border-slate-200 text-center text-xs font-semibold text-slate-700 tracking-wide flex items-center justify-center whitespace-nowrap shrink-0"
-                  >
-                    {partner}
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(project)}
+                  className="relative w-full overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0A5C43]"
+                  aria-label={`Inspect case study for ${project.title}`}
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    {project.image && (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                      />
+                    )}
                   </div>
-                ))}
-              </div>
+                  <div className="absolute bottom-3 right-3 rounded-md bg-[#062E22]/90 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs">
+                    {project.capacityOrScale}
+                  </div>
+                </button>
+
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#55575A]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#0A5C43]">
+                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      {project.location}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{project.categoryLabel}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{project.status}</span>
+                  </div>
+
+                  <h3 className="mt-2 font-display text-xl font-bold text-[#0A5C43]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-sm text-slate-600 leading-relaxed">
+                    {project.summary}
+                  </p>
+
+                  <div className="mt-5 pt-4 border-t border-slate-100">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(project)}
+                      className="text-sm font-semibold text-[#0A5C43] hover:text-[#0D7354] transition-colors cursor-pointer"
+                    >
+                      View case study &amp; metrics →
+                    </button>
+                  </div>
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 9. PORTRAIT CTA BANNER */}
-      <section className="relative overflow-hidden bg-[#0D1317] border-b border-[#26323B]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      {/* 6. CORRIDOR PERFORMANCE & CERTIFIED TECHNOLOGY PARTNERS MARQUEE */}
+      <section className="bg-[#F4F7F6] pt-16 border-t border-slate-200/70 overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12">
+          <MotionReveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-5">
+                <p className="text-sm font-semibold text-[#55575A] tracking-wide">
+                  Corridor Performance
+                </p>
+                <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A5C43]">
+                  Certified Global Hardware Partners
+                </h2>
+                <p className="text-sm text-slate-600 mt-3 leading-relaxed">
+                  Delivering off-grid traffic automation, roadway solar lighting, and megawatt-scale PV engineering powered by leading global OEMs.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7">
+                <figure className="p-6 sm:p-7 rounded-xl bg-white border border-slate-200 shadow-xs space-y-4">
+                  <Zap className="w-6 h-6 text-[#0A5C43]" aria-hidden="true" />
+                  <blockquote className="text-base sm:text-lg text-slate-800 leading-relaxed">
+                    &ldquo;Transitioning arterial intersections to solar traffic controllers eliminated grid blackout downtime across peak commuter hours and cut corridor wait times measurably within the first month.&rdquo;
+                  </blockquote>
+                  <figcaption className="pt-3 border-t border-slate-200 text-xs text-slate-600">
+                    <span className="font-semibold text-[#0A5C43]">Urban Corridor Modernization</span>
+                    <span aria-hidden="true"> · </span>
+                    <span>Harare Arterial Signal Network</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </MotionReveal>
+        </div>
+
+        <div className="bg-[#062E22] border-y border-white/10 py-6 sm:py-8">
+          <div className="marquee-wrapper supplier-marquee-mask relative w-full overflow-hidden">
+            <div className="animate-marquee-ltr">
+              {[0, 1].map((loopIndex) => (
+                <div
+                  key={loopIndex}
+                  className="flex items-center gap-4 sm:gap-5 pr-4 sm:pr-5 shrink-0"
+                  aria-hidden={loopIndex === 1 ? true : undefined}
+                >
+                  {SUPPLIER_LOGOS.map((brand) => (
+                    <div
+                      key={`${loopIndex}-${brand.name}`}
+                      title={brand.name}
+                      className="flex h-[74px] w-[172px] sm:h-[82px] sm:w-[196px] shrink-0 items-center justify-center rounded-2xl bg-white px-5 py-3 shadow-sm"
+                    >
+                      <img
+                        src={brand.src}
+                        alt={loopIndex === 0 ? brand.name : ''}
+                        loading="lazy"
+                        decoding="async"
+                        className="max-h-[44px] sm:max-h-[48px] max-w-[140px] sm:max-w-[156px] w-auto h-auto object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FREQUENTLY ASKED QUESTIONS */}
+      <section id="faq" className="bg-white py-16 sm:py-20 border-t border-slate-200/70">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <MotionReveal className="text-center">
+            <p className="text-sm font-semibold text-[#55575A] tracking-wide">
+              Common Questions
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A5C43]">
+              Frequently Asked Questions
+            </h2>
+            <p className="mt-3 text-base text-slate-600 leading-relaxed">
+              Clear answers on solar autonomy, SWARCO controller systems, and Harare project delivery.
+            </p>
+          </MotionReveal>
+
+          <MotionReveal
+            delay={0.08}
+            className="mt-10 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-[#F4F7F6]/60 overflow-hidden"
+          >
+            {FAQS.map((faq, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div key={faq.question} className="bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[#F4F7F6] cursor-pointer"
+                  >
+                    <span className="font-display text-base sm:text-lg font-bold text-[#0A5C43]">
+                      {faq.question}
+                    </span>
+                    <motion.span
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.2, ease: 'easeOut' }}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[#0A5C43]"
+                    >
+                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="px-6 pb-5 pt-0 text-sm sm:text-base text-slate-600 leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </MotionReveal>
+        </div>
+      </section>
+
+      {/* 8. CTA BANNER WITH SHOWCASE UNIT */}
+      <section className="bg-brand-motif-dark border-t border-white/10 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <MotionReveal className="lg:col-span-7">
               <div className="max-w-xl space-y-4">
-                <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-white text-balance">
+                <p className="text-xs sm:text-sm font-semibold tracking-wide text-slate-300">
+                  Start Your Infrastructure Project
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white text-balance">
                   Power Your Corridors. Built to Last.
                 </h2>
                 <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
                   Partner with our Harare engineering team in Workington and Bluffhill for street solar photometric sizing, smart robot intersection upgrades, or high-mast solar tower supply.
                 </p>
                 <div className="pt-2">
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => onOpenQuote()}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#0D7354] rounded-sm transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-bold text-[#0A5C43] hover:bg-slate-100 transition-colors cursor-pointer shadow-lg shadow-[#062E22]/40"
                   >
                     <span>Request Engineering Quote</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </motion.button>
                 </div>
               </div>
             </MotionReveal>
 
             <MotionReveal delay={0.1} className="lg:col-span-5">
-              <div className="bg-white border border-white/15 rounded-sm p-4 sm:p-6 shadow-xl flex items-center justify-center">
+              <div className="bg-white border border-white/15 rounded-2xl p-4 sm:p-6 shadow-xl flex items-center justify-center">
                 <img
                   src="/assets/aistudio/download_e8cd9ed2.jpg"
                   alt="Solar-powered corridor surveillance camera and off-grid monitoring unit"
                   loading="lazy"
                   decoding="async"
+                  referrerPolicy="no-referrer"
                   className="w-full max-h-[300px] sm:max-h-[340px] object-contain"
                 />
               </div>
@@ -779,7 +948,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 10. HARARE OFFICE LOCATIONS & INTERACTIVE MAP */}
+      {/* 9. HARARE OFFICE LOCATIONS & INTERACTIVE MAP */}
       <MotionReveal>
         <OfficeLocationMap />
       </MotionReveal>

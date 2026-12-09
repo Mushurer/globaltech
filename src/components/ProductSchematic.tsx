@@ -8,7 +8,7 @@ interface ProductSchematicProps {
 export function ProductSchematic({ type, className = '' }: ProductSchematicProps) {
   return (
     <div
-      className={`relative flex items-center justify-center bg-[#F8FAFC] border-b border-slate-200 overflow-hidden ${className}`}
+      className={`relative flex items-center justify-center bg-[#F4F7F6] border-b border-slate-200 overflow-hidden ${className}`}
     >
       <div className="absolute inset-0 bg-industrial-grid opacity-80" aria-hidden="true" />
       <svg
@@ -23,9 +23,9 @@ export function ProductSchematic({ type, className = '' }: ProductSchematicProps
           <g stroke="#0A5C43" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <line x1="150" y1="184" x2="150" y2="38" stroke="#475569" strokeWidth="3" />
             <rect x="136" y="180" width="28" height="6" fill="#CBD5E1" stroke="#475569" />
-            <polygon points="105,34 195,18 205,36 115,52" fill="#0F294A" stroke="#0A5C43" />
-            <line x1="135" y1="29" x2="145" y2="47" stroke="#2DD4A8" strokeOpacity="0.6" />
-            <line x1="165" y1="24" x2="175" y2="42" stroke="#2DD4A8" strokeOpacity="0.6" />
+            <polygon points="105,34 195,18 205,36 115,52" fill="#062E22" stroke="#0A5C43" />
+            <line x1="135" y1="29" x2="145" y2="47" stroke="#939598" strokeOpacity="0.6" />
+            <line x1="165" y1="24" x2="175" y2="42" stroke="#939598" strokeOpacity="0.6" />
             <path d="M150 68 L225 56 L248 56" stroke="#475569" strokeWidth="2.5" />
             <rect x="215" y="50" width="46" height="14" rx="2" fill="#FFFFFF" stroke="#0A5C43" />
             <polygon points="218,64 258,64 285,148 190,148" fill="#F59E0B" fillOpacity="0.18" stroke="none" />
@@ -41,7 +41,7 @@ export function ProductSchematic({ type, className = '' }: ProductSchematicProps
           <g stroke="#0A5C43" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <line x1="110" y1="184" x2="110" y2="62" stroke="#475569" strokeWidth="3.5" />
             <rect x="96" y="180" width="28" height="6" fill="#CBD5E1" stroke="#475569" />
-            <polygon points="104,64 236,44 242,58 110,78" fill="#0F294A" stroke="#0A5C43" />
+            <polygon points="104,64 236,44 242,58 110,78" fill="#062E22" stroke="#0A5C43" />
             <rect x="172" y="64" width="60" height="12" rx="2" fill="#FFFFFF" stroke="#64748B" />
             <polygon points="174,76 230,76 264,158 140,158" fill="#F59E0B" fillOpacity="0.18" stroke="none" />
           </g>
@@ -55,8 +55,8 @@ export function ProductSchematic({ type, className = '' }: ProductSchematicProps
             <rect x="147" y="24" width="26" height="20" rx="2" fill="#FFFFFF" stroke="#475569" />
             <rect x="178" y="24" width="26" height="20" rx="2" fill="#FFFFFF" stroke="#475569" />
             <polygon points="116,44 204,44 252,140 68,140" fill="#94A3B8" fillOpacity="0.18" stroke="none" />
-            <polygon points="88,146 138,136 144,156 94,166" fill="#0F294A" stroke="#0A5C43" />
-            <polygon points="176,136 226,146 220,166 170,156" fill="#0F294A" stroke="#0A5C43" />
+            <polygon points="88,146 138,136 144,156 94,166" fill="#062E22" stroke="#0A5C43" />
+            <polygon points="176,136 226,146 220,166 170,156" fill="#062E22" stroke="#0A5C43" />
             <rect x="128" y="152" width="64" height="22" rx="2" fill="#FFFFFF" stroke="#475569" />
             <circle cx="144" cy="178" r="7" fill="#E2E8F0" stroke="#475569" />
             <circle cx="176" cy="178" r="7" fill="#E2E8F0" stroke="#475569" />
@@ -67,8 +67,8 @@ export function ProductSchematic({ type, className = '' }: ProductSchematicProps
           <g strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
             <rect x="92" y="24" width="136" height="154" rx="3" fill="#E2E8F0" stroke="#475569" />
             <rect x="102" y="34" width="116" height="134" rx="2" fill="#FFFFFF" stroke="#CBD5E1" />
-            <rect x="114" y="44" width="52" height="34" rx="2" fill="#0F294A" stroke="#0A5C43" />
-            <line x1="122" y1="56" x2="156" y2="56" stroke="#2DD4A8" strokeWidth="1.5" />
+            <rect x="114" y="44" width="52" height="34" rx="2" fill="#062E22" stroke="#0A5C43" />
+            <line x1="122" y1="56" x2="156" y2="56" stroke="#939598" strokeWidth="1.5" />
             <line x1="122" y1="64" x2="146" y2="64" stroke="#94A3B8" strokeWidth="1.5" />
             {[90, 108, 126, 144].map((y, idx) => (
               <g key={y}>
@@ -153,7 +153,7 @@ export function ProductSchematic({ type, className = '' }: ProductSchematicProps
             <rect x="91" y="38" width="10" height="134" fill="#FACC15" stroke="#64748B" />
             <path d="M101 48 L244 48" stroke="#475569" strokeWidth="4" />
             <path d="M101 62 L134 48" stroke="#475569" strokeWidth="2" />
-            <polygon points="74,26 118,16 124,28 80,38" fill="#0F294A" stroke="#0A5C43" />
+            <polygon points="74,26 118,16 124,28 80,38" fill="#062E22" stroke="#0A5C43" />
             <rect x="160" y="52" width="18" height="40" rx="2" fill="#1E293B" stroke="#0F172A" />
             <circle cx="169" cy="61" r="4" fill="#EF4444" />
             <circle cx="169" cy="72" r="4" fill="#F59E0B" />

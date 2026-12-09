@@ -57,7 +57,7 @@ System Category: ${category}
 Project Scope: ${details}`;
 
   const mailtoHref = `mailto:sales@globalsuntech-zw.com?subject=${encodeURIComponent(
-    `RFQ: ${category} — ${organization || name}`
+    `RFQ: ${category} | ${organization || name}`
   )}&body=${encodeURIComponent(summaryText)}`;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -89,29 +89,29 @@ Project Scope: ${details}`;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#062E22]/80 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quote-modal-title"
       onClick={handleResetAndClose}
     >
       <div
-        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white border border-slate-200 rounded-sm text-slate-900 shadow-xl"
+        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white border border-slate-200 rounded-2xl text-slate-900 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
           <div>
-            <h2 id="quote-modal-title" className="text-2xl font-display font-bold tracking-tight text-slate-900">
+            <h2 id="quote-modal-title" className="text-2xl font-display font-extrabold tracking-tight text-[#0A5C43]">
               Request an Engineering Quote
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#55575A] mt-0.5">
               Workington &amp; Bluffhill, Harare · Direct Technical Desk
             </p>
           </div>
           <button
             type="button"
             onClick={handleResetAndClose}
-            className="w-10 h-10 inline-flex items-center justify-center text-slate-500 hover:text-slate-900 border border-slate-200 rounded-sm transition-colors cursor-pointer"
+            className="w-10 h-10 inline-flex items-center justify-center text-slate-500 hover:text-[#0A5C43] border border-slate-200 rounded-lg transition-colors cursor-pointer"
             aria-label="Close quote form"
           >
             <X className="w-5 h-5" />
@@ -121,10 +121,10 @@ Project Scope: ${details}`;
         <div className="p-6">
           {submitted ? (
             <div className="space-y-5">
-              <div className="flex items-start gap-3 p-4 bg-[#0A5C43]/8 border border-[#0A5C43]/30">
+              <div className="flex items-start gap-3 p-4 rounded-xl bg-[#F4F7F6] border border-[#0A5C43]/20">
                 <CheckCircle2 className="w-5 h-5 text-[#0A5C43] shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-base font-semibold text-slate-900">
+                  <h3 className="text-base font-bold text-[#0A5C43]">
                     Quote Specification Prepared
                   </h3>
                   <p className="text-sm text-slate-700 mt-1">
@@ -134,14 +134,14 @@ Project Scope: ${details}`;
                 </div>
               </div>
 
-              <pre className="p-4 bg-[#F8FAFC] border border-slate-200 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed">
+              <pre className="p-4 rounded-xl bg-[#F4F7F6] border border-slate-200 text-xs font-mono text-slate-800 whitespace-pre-wrap leading-relaxed">
                 {summaryText}
               </pre>
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href={mailtoHref}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-sm transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-md transition-colors shadow-xs"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Send via Email Client</span>
@@ -149,7 +149,7 @@ Project Scope: ${details}`;
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-sm transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md transition-colors cursor-pointer"
                 >
                   <Copy className="w-4 h-4" />
                   <span>{copied ? 'Copied' : 'Copy Summary'}</span>
@@ -159,14 +159,14 @@ Project Scope: ${details}`;
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               {error && (
-                <div className="p-3 bg-red-50 border border-red-300 text-xs font-semibold text-red-800">
+                <div className="p-3 rounded-lg bg-red-50 border border-red-300 text-xs font-semibold text-red-800">
                   {error}
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="quote-name" className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label htmlFor="quote-name" className="block text-sm font-semibold text-[#0A5C43] mb-1.5">
                     Full Name *
                   </label>
                   <input
@@ -175,12 +175,12 @@ Project Scope: ${details}`;
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Tendai Moyo"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
+                    placeholder="Your full name"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#084A36] focus:ring-2 focus:ring-[#084A36]/15 focus:outline-none text-slate-900 rounded-lg"
                   />
                 </div>
                 <div>
-                  <label htmlFor="quote-org" className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label htmlFor="quote-org" className="block text-sm font-semibold text-[#0A5C43] mb-1.5">
                     Organization / Municipality
                   </label>
                   <input
@@ -189,14 +189,14 @@ Project Scope: ${details}`;
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
                     placeholder="City Council / Industrial Group"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#084A36] focus:ring-2 focus:ring-[#084A36]/15 focus:outline-none text-slate-900 rounded-lg"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="quote-email" className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label htmlFor="quote-email" className="block text-sm font-semibold text-[#0A5C43] mb-1.5">
                     Email Address *
                   </label>
                   <input
@@ -206,11 +206,11 @@ Project Scope: ${details}`;
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="procurement@company.co.zw"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#084A36] focus:ring-2 focus:ring-[#084A36]/15 focus:outline-none text-slate-900 rounded-lg"
                   />
                 </div>
                 <div>
-                  <label htmlFor="quote-phone" className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label htmlFor="quote-phone" className="block text-sm font-semibold text-[#0A5C43] mb-1.5">
                     Phone / WhatsApp *
                   </label>
                   <input
@@ -220,20 +220,20 @@ Project Scope: ${details}`;
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+263 712 ..."
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#084A36] focus:ring-2 focus:ring-[#084A36]/15 focus:outline-none text-slate-900 rounded-lg"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="quote-category" className="block text-xs font-medium text-slate-700 mb-1.5">
+                <label htmlFor="quote-category" className="block text-sm font-semibold text-[#0A5C43] mb-1.5">
                   Primary Product System
                 </label>
                 <select
                   id="quote-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#084A36] focus:ring-2 focus:ring-[#084A36]/15 focus:outline-none text-slate-900 rounded-lg"
                 >
                   <option value="Street Solar Lights">Street Solar Lights (AIO / SP / SY / SH)</option>
                   <option value="Solar Robots & Traffic Signals">Solar Robots &amp; Traffic Signal Controllers</option>
@@ -243,7 +243,7 @@ Project Scope: ${details}`;
               </div>
 
               <div>
-                <label htmlFor="quote-details" className="block text-xs font-medium text-slate-700 mb-1.5">
+                <label htmlFor="quote-details" className="block text-sm font-semibold text-[#0A5C43] mb-1.5">
                   Project Location, Quantity &amp; Specifications
                 </label>
                 <textarea
@@ -252,13 +252,13 @@ Project Scope: ${details}`;
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   placeholder="e.g. 40 units AIO-120 solar streetlights for 8m poles, or 2 adaptive ITC-3 solar traffic junctions..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#0A5C43] focus:outline-none text-slate-900 rounded-sm"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 focus:border-[#084A36] focus:ring-2 focus:ring-[#084A36]/15 focus:outline-none text-slate-900 rounded-lg"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 px-5 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-sm transition-colors cursor-pointer"
+                className="w-full py-3 px-5 text-sm font-bold text-white bg-[#0A5C43] hover:bg-[#084A36] rounded-md transition-colors cursor-pointer shadow-xs"
               >
                 Prepare Quote Specification
               </button>

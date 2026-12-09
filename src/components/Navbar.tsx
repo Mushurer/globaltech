@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
+import { MEDIA } from '../data/media';
 
 export type PageView = 'home' | 'catalogue' | 'portfolio' | 'contact';
 
@@ -9,8 +11,24 @@ interface NavbarProps {
   onOpenQuote: (subject?: string) => void;
 }
 
+const NAV_ITEMS: { id: string; label: string; view: PageView; section?: string }[] = [
+  { id: 'home', label: 'Home', view: 'home' },
+  { id: 'solutions', label: 'Solutions', view: 'home', section: 'solutions' },
+  { id: 'catalogue', label: 'Catalogue', view: 'catalogue' },
+  { id: 'portfolio', label: 'Portfolio', view: 'portfolio' },
+  { id: 'contact', label: 'Contact', view: 'contact' },
+];
+
 export function Navbar({ activeView, onNavigate, onOpenQuote }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleNav = (view: PageView, sectionId?: string) => {
     setMobileOpen(false);
@@ -18,142 +36,120 @@ export function Navbar({ activeView, onNavigate, onOpenQuote }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#111619]/95 backdrop-blur-md border-b border-[#26323B]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+    <header
+      className={`sticky top-0 z-40 transition-all duration-200 ${
+        scrolled
+          ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs'
+          : 'bg-white border-b border-slate-200/70'
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        {/* Zone 1: Official Global Suntech Brand Logo */}
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             handleNav('home');
           }}
-          className="inline-flex items-center gap-2.5 text-xl font-display font-bold tracking-tight text-[#F1F5F8] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#2DD4A8] focus-visible:outline-offset-4"
+          className="inline-flex items-center shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A5C43]"
+          aria-label="Global Suntech home"
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <circle cx="12" cy="12" r="10.5" stroke="#2DD4A8" strokeWidth="1.75" />
-            <path d="M13 5.5L8.2 13H12L11 18.5L15.8 11H12L13 5.5Z" fill="#2DD4A8" />
-          </svg>
-          <span>Global Suntech</span>
+          <img
+            src={MEDIA.brandLogo}
+            alt="Global Suntech ITS and Power Systems"
+            width={472}
+            height={124}
+            decoding="async"
+            className="h-10 sm:h-11 w-auto object-contain"
+          />
         </a>
 
-        {/* Zone 2: 5 concise single-line text nav links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#9AA8B4]" aria-label="Primary Navigation">
-          <button
-            type="button"
-            onClick={() => handleNav('home')}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
-              activeView === 'home'
-                ? 'text-[#F1F5F8] border-[#2DD4A8]'
-                : 'border-transparent hover:text-[#F1F5F8]'
-            }`}
-          >
-            Home
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNav('home', 'solutions')}
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-[#F1F5F8] transition-colors"
-          >
-            Solutions
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNav('catalogue')}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
-              activeView === 'catalogue'
-                ? 'text-[#F1F5F8] border-[#2DD4A8]'
-                : 'border-transparent hover:text-[#F1F5F8]'
-            }`}
-          >
-            Catalogue
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNav('portfolio')}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
-              activeView === 'portfolio'
-                ? 'text-[#F1F5F8] border-[#2DD4A8]'
-                : 'border-transparent hover:text-[#F1F5F8]'
-            }`}
-          >
-            Portfolio
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNav('contact')}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
-              activeView === 'contact'
-                ? 'text-[#F1F5F8] border-[#2DD4A8]'
-                : 'border-transparent hover:text-[#F1F5F8]'
-            }`}
-          >
-            Contact
-          </button>
+        {/* Zone 2: Clean single-line nav links with spring underline */}
+        <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => {
+            const isActive = item.section ? false : activeView === item.view;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNav(item.view, item.section)}
+                className={`relative py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'text-[#0A5C43] font-semibold'
+                    : 'text-[#55575A] hover:text-[#0A5C43]'
+                }`}
+              >
+                <span>{item.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="navActiveUnderline"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-[#0A5C43]"
+                  />
+                )}
+              </button>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
+        {/* Zone 3: Single Primary Action + Mobile Trigger */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
+          <motion.button
             type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => onOpenQuote()}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold tracking-wide text-white bg-[#0A5C43] hover:bg-[#0D7354] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center rounded-md bg-[#0A5C43] hover:bg-[#084A36] px-5 py-2.5 text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
           >
-            Request Quote
-          </button>
+            Request a Quote
+          </motion.button>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#F1F5F8] hover:text-[#2DD4A8] border border-[#26323B] rounded-sm transition-colors"
+            className="md:hidden inline-flex items-center justify-center rounded-md w-11 h-11 text-[#0A5C43] hover:bg-slate-100 transition-colors cursor-pointer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="md:hidden bg-[#171E23] border-t border-[#26323B] px-4 py-4 space-y-1">
-          {(
-            [
-              { label: 'Home', view: 'home' as PageView },
-              { label: 'Core Solutions', view: 'home' as PageView, section: 'solutions' },
-              { label: 'Product Catalogue', view: 'catalogue' as PageView },
-              { label: 'Project Portfolio', view: 'portfolio' as PageView },
-              { label: 'Contact & Offices', view: 'contact' as PageView },
-            ] as const
-          ).map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() => handleNav(item.view, 'section' in item ? item.section : undefined)}
-              className="w-full text-left px-3 py-3 text-base font-medium text-[#F1F5F8] hover:bg-[#1D262D] hover:text-[#2DD4A8] rounded-sm transition-colors flex items-center justify-between"
-            >
-              <span>{item.label}</span>
-            </button>
-          ))}
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenQuote();
-              }}
-              className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#0A5C43] hover:bg-[#0D7354] rounded-sm transition-colors"
-            >
-              Request Quote
-            </button>
-          </div>
-        </div>
-      )}
+      {/* Animated Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="md:hidden border-t border-slate-200 bg-white px-4 pb-6 pt-3 shadow-lg"
+          >
+            <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+              {NAV_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNav(item.view, item.section)}
+                  className="w-full text-left rounded-md px-3 py-2.5 text-base font-medium text-slate-800 hover:bg-slate-100 hover:text-[#0A5C43] transition-colors"
+                >
+                  {item.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenQuote();
+                }}
+                className="mt-3 w-full rounded-md bg-[#0A5C43] hover:bg-[#084A36] px-4 py-3 text-center text-sm font-semibold text-white transition-colors cursor-pointer"
+              >
+                Request a Quote
+              </button>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

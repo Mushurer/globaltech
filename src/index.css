@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #111619;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f8fafc;
-  --color-navy: #0f294a;
-  --color-solar-green: #2dd4a8;
-  --color-corporate-green: #0a5c43;
-  --color-bold-grey: #475569;
+  --color-brand-950: #062E22;
+  --color-brand-900: #0A5C43;
+  --color-brand-800: #084A36;
+  --color-brand-700: #0D7354;
+  --color-grey-brand: #939598;
+  --color-grey-dark: #55575a;
+  --color-slate-surface: #F4F7F6;
 }
 
 @layer base {
@@ -30,11 +30,22 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Signature architectural geometric motif matching The Gap Company design language */
+.bg-brand-motif {
+  background-color: #F4F7F6;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M16 14.5C14.2 10.6 9.6 9 5.8 11C2.2 12.9 1 17.5 3.2 21C4.5 23 6.8 24.1 9.2 24C6.9 23.1 5.4 20.9 5.5 18.4C5.6 15.1 8.4 12.6 11.7 12.8C13.4 12.9 14.9 13.6 16 14.5Z' fill='%230A5C43' fill-opacity='0.045'/%3E%3Cpath d='M38 36.5C36.2 32.6 31.6 31 27.8 33C24.2 34.9 23 39.5 25.2 43C26.5 45 28.8 46.1 31.2 46C28.9 45.1 27.4 42.9 27.5 40.4C27.6 37.1 30.4 34.6 33.7 34.8C35.4 34.9 36.9 35.6 38 36.5Z' fill='%23939598' fill-opacity='0.08'/%3E%3C/svg%3E");
+}
+
+.bg-brand-motif-dark {
+  background-color: #0A5C43;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M18 15C16 11 11 9.4 7 11.5C3.2 13.5 2 18.2 4.2 21.8C5.6 24 8 25.1 10.6 25C8.2 24.1 6.7 21.8 6.8 19.2C6.9 15.8 9.8 13.2 13.2 13.4C15 13.5 16.7 14.2 18 15Z' fill='%23FFFFFF' fill-opacity='0.05'/%3E%3C/svg%3E");
+}
+
 /* Subtle light architectural drafting grid for CAD schematics */
 .bg-industrial-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(10, 92, 67, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 92, 67, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -48,10 +59,15 @@
   }
 }
 
+.supplier-marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
 .animate-marquee-ltr {
   display: flex;
   width: max-content;
-  animation: marquee-ltr 32s linear infinite;
+  animation: marquee-ltr 38s linear infinite;
   will-change: transform;
 }
 
